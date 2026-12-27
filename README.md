@@ -1,1 +1,13 @@
-# skyteam
+# Tandem
+
+An original two-seat dice console: 3D-printed, lit by an addressable LED strip, and wired by hand with no PCB.
+It has the spaces a two-player landing dice game needs, in its own layout and style.
+
+- `docs/BUILD.md`: parts, printing, wiring, assembly
+- `print/`: 3MF plates, laid out for a 256 mm bed
+- `firmware/tandem/`: Arduino Nano sketch
+- `firmware/test/`: PC test of the lamp rules
+
+This is a fan project. It isn't affiliated with any game publisher and contains no game artwork. You need your own copy of the game, its dice and its track strips.
+
+Nothing here has been built yet. Read "Measure first" in the build guide before you print.
