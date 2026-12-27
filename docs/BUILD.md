@@ -137,7 +137,7 @@ At power-on a white dot runs through all 25 LEDs, including four behind the deck
 
 ## Packing it away
 
-Closed, it is about 213 mm wide over the latch screws, 296 mm long and 113 mm tall.
+Closed, it is about 217 mm wide over the latch screws, 296 mm long and 108 mm tall.
 
 1. Turn both keys off and take them out. The lid won't fit with the keys in.
 2. Slide out the track strips.
