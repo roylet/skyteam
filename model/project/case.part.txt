@@ -5,7 +5,7 @@ part "Case" {
   made by print(walls: 3, infill: 15)
   or made by print(process: "SLS"), material "PA12"
   param half: count = 0 in 0..1 "0 = front half, 1 = back half"
-  param height = 39 mm in 33..45 mm "Case height under the deck"
+  param height = 33 mm in 31..45 mm "Case height under the deck"
   param wall = 3 mm in 2.4..4 mm "Wall and floor thickness"
   sketch plan on xy { outline = rect(199 mm, 290 mm, center: [0, 145 mm], corner: 8 mm) }
   block = extrude(plan, height)
@@ -44,13 +44,13 @@ part "Case" {
   sketch gate_plan on xy(height) { gates = repeat(rect(57 mm, 8 mm), at: [[-44.5 mm, 288.5 mm], [44.5 mm, 288.5 mm]]) }
   gates = cut(gate_plan, depth: 4.8 mm)
   // Pads for the side latches that hold the closed box together.
-  sketch near_boss_plan on xz(-72 mm) { pads = polygon([[-99 mm, 12 mm], [-102.7 mm, 16 mm], [-102.7 mm, 26 mm], [-99 mm, 26 mm]]) + polygon([[99 mm, 12 mm], [102.7 mm, 16 mm], [102.7 mm, 26 mm], [99 mm, 26 mm]]) }
+  sketch near_boss_plan on xz(-72 mm) { pads = polygon([[-99 mm, 9 mm], [-102.7 mm, 13 mm], [-102.7 mm, 23 mm], [-99 mm, 23 mm]]) + polygon([[99 mm, 9 mm], [102.7 mm, 13 mm], [102.7 mm, 23 mm], [99 mm, 23 mm]]) }
   near_bosses = extrude(near_boss_plan, 10 mm, both: true)
-  sketch near_pivot_plan on yz { hole = circle(d: 3.4 mm, center: [72 mm, 21 mm]) }
+  sketch near_pivot_plan on yz { hole = circle(d: 3.4 mm, center: [72 mm, 18 mm]) }
   near_pivots = cut(near_pivot_plan, depth: 230 mm, both: true)
-  sketch far_boss_plan on xz(-200 mm) { pads = polygon([[-99 mm, 12 mm], [-102.7 mm, 16 mm], [-102.7 mm, 26 mm], [-99 mm, 26 mm]]) + polygon([[99 mm, 12 mm], [102.7 mm, 16 mm], [102.7 mm, 26 mm], [99 mm, 26 mm]]) }
+  sketch far_boss_plan on xz(-200 mm) { pads = polygon([[-99 mm, 9 mm], [-102.7 mm, 13 mm], [-102.7 mm, 23 mm], [-99 mm, 23 mm]]) + polygon([[99 mm, 9 mm], [102.7 mm, 13 mm], [102.7 mm, 23 mm], [99 mm, 23 mm]]) }
   far_bosses = extrude(far_boss_plan, 10 mm, both: true)
-  sketch far_pivot_plan on yz { hole = circle(d: 3.4 mm, center: [200 mm, 21 mm]) }
+  sketch far_pivot_plan on yz { hole = circle(d: 3.4 mm, center: [200 mm, 18 mm]) }
   far_pivots = cut(far_pivot_plan, depth: 230 mm, both: true)
   foot_edge = chamfer(edges(block.bottom, block.sides), 1 mm)
   seam = split(by: xz(-137.7 mm), half: 1 - half)

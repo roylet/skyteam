@@ -5,7 +5,7 @@ part "Long token bin" {
   made by print(walls: 3, infill: 20)
   or made by print(process: "SLS"), material "PA12"
   param length = 141.2 mm in 120..150 mm "Length"
-  param height = 18.2 mm in 14..24 mm "Height"
+  param height = 10 mm in 8..24 mm "Height"
   // rough: bin sizes are guesses. Measure your tokens.
   sketch plan on xy { outline = rect(22.6 mm, length, center: [0, length / 2], corner: 4 mm) }
   body = extrude(plan, height)

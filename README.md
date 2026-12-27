@@ -9,7 +9,8 @@ It closes into a box that is meant to hold the whole game: the runway is the sto
 
 It has the spaces a two-player landing dice game needs, in its own layout and style.
 
-- `docs/BUILD.md`: parts, printing, wiring, assembly
+- `docs/SHOPPING.md`: what to buy
+- `docs/BUILD.md`: printing, wiring, assembly
 - `print/`: 3MF plates, laid out for a 256 mm bed (largest part 206 x 154 mm)
 - `model/project/`: the editable 3D model, as text files for the 3D Builds artifact
 - `model/generate.py`: writes the model's part and assembly files (`python3 model/generate.py model/project`)

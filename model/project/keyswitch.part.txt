@@ -2,9 +2,9 @@ partdown 3
 part "Mini key switch" {
   material "1018 steel"
   color "#c9ccd0"
-  bought\n  designation "Mini locking key switch, 12 mm hole, Jaycar SM1034 (confirm it latches)"\n  // rough: 12 mm barrel, 28 mm deep. Origin is the deck's underside.
+  bought\n  designation "Mini barrel key switch, 12 mm hole, Jaycar SM1027"\n  // rough: 12 mm barrel, 29 mm deep. Origin is the deck's underside.
   sketch barrel_plan on xy(5 mm) { outline = circle(d: 11.8 mm) }
-  barrel = extrude(barrel_plan, 27 mm, down: true)
+  barrel = extrude(barrel_plan, 31 mm, down: true)
   sketch face_plan on xy(3 mm) { outline = circle(d: 16 mm) }
   face = extrude(face_plan, 4 mm)
   sketch nut_plan on xy { outline = ngon(6, across: 15 mm) }

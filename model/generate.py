@@ -6,7 +6,7 @@ Y=lambda k: 21+k*50/3
 PRINT='  made by print(walls: 3, infill: 20{x})\n  or made by print(process: "SLS"), material "PA12"\n'
 def yk(k): return f'(row0 + {k} * pitch)'
 def pts(l): return '['+', '.join(f'[{x} mm, {y}]' for x,y in l)+']'
-H=39; OX,IX,LX,TX=58,30,79.5,91.5; CX=44.5
+H=33; OX,IX,LX,TX=58,30,79.5,91.5; CX=44.5
 gear=[(-OX,yk(k)) for k in(4,6,8)]; flap=[(OX,yk(k)) for k in(2,4,6,8)]
 brake=[(-IX,yk(k)) for k in(3,5,7)]; focus=[(IX,yk(k)) for k in(3,5,7)]
 other=[(-OX,yk(2)),(OX,yk(0)),(IX,yk(0)),(-IX,yk(9)),(IX,yk(9)),(-66,'222 mm'),(66,'222 mm')]
@@ -151,7 +151,7 @@ part "Case" {{
   made by print(walls: 3, infill: 15)
   or made by print(process: "SLS"), material "PA12"
   param half: count = 0 in 0..1 "0 = front half, 1 = back half"
-  param height = 39 mm in 33..45 mm "Case height under the deck"
+  param height = 33 mm in 31..45 mm "Case height under the deck"
   param wall = 3 mm in 2.4..4 mm "Wall and floor thickness"
   sketch plan on xy {{ outline = rect(199 mm, 290 mm, center: [0, 145 mm], corner: 8 mm) }}
   block = extrude(plan, height)
@@ -190,13 +190,13 @@ part "Case" {{
   sketch gate_plan on xy(height) {{ gates = repeat(rect(57 mm, 8 mm), at: [[-44.5 mm, 288.5 mm], [44.5 mm, 288.5 mm]]) }}
   gates = cut(gate_plan, depth: 4.8 mm)
   // Pads for the side latches that hold the closed box together.
-  sketch near_boss_plan on xz(-72 mm) {{ pads = polygon([[-99 mm, 12 mm], [-102.7 mm, 16 mm], [-102.7 mm, 26 mm], [-99 mm, 26 mm]]) + polygon([[99 mm, 12 mm], [102.7 mm, 16 mm], [102.7 mm, 26 mm], [99 mm, 26 mm]]) }}
+  sketch near_boss_plan on xz(-72 mm) {{ pads = polygon([[-99 mm, 9 mm], [-102.7 mm, 13 mm], [-102.7 mm, 23 mm], [-99 mm, 23 mm]]) + polygon([[99 mm, 9 mm], [102.7 mm, 13 mm], [102.7 mm, 23 mm], [99 mm, 23 mm]]) }}
   near_bosses = extrude(near_boss_plan, 10 mm, both: true)
-  sketch near_pivot_plan on yz {{ hole = circle(d: 3.4 mm, center: [72 mm, 21 mm]) }}
+  sketch near_pivot_plan on yz {{ hole = circle(d: 3.4 mm, center: [72 mm, 18 mm]) }}
   near_pivots = cut(near_pivot_plan, depth: 230 mm, both: true)
-  sketch far_boss_plan on xz(-200 mm) {{ pads = polygon([[-99 mm, 12 mm], [-102.7 mm, 16 mm], [-102.7 mm, 26 mm], [-99 mm, 26 mm]]) + polygon([[99 mm, 12 mm], [102.7 mm, 16 mm], [102.7 mm, 26 mm], [99 mm, 26 mm]]) }}
+  sketch far_boss_plan on xz(-200 mm) {{ pads = polygon([[-99 mm, 9 mm], [-102.7 mm, 13 mm], [-102.7 mm, 23 mm], [-99 mm, 23 mm]]) + polygon([[99 mm, 9 mm], [102.7 mm, 13 mm], [102.7 mm, 23 mm], [99 mm, 23 mm]]) }}
   far_bosses = extrude(far_boss_plan, 10 mm, both: true)
-  sketch far_pivot_plan on yz {{ hole = circle(d: 3.4 mm, center: [200 mm, 21 mm]) }}
+  sketch far_pivot_plan on yz {{ hole = circle(d: 3.4 mm, center: [200 mm, 18 mm]) }}
   far_pivots = cut(far_pivot_plan, depth: 230 mm, both: true)
   foot_edge = chamfer(edges(block.bottom, block.sides), 1 mm)
   seam = split(by: xz(-137.7 mm), half: 1 - half)
@@ -384,23 +384,23 @@ simple('runway_marks','Runway marks',CREAM,'''
   sketch plan on xy { dashes = repeat(rect(4 mm, 14 mm), at: row(from: [0, 17 mm], to: [0, length - 17 mm], count: 4)) }
   marks = extrude(plan, 0.8 mm)''',how='  made by print(walls: 3, infill: 20, multicolor: true, piece: "runway")\n  or made by print(process: "SLS"), material "PA12"\n')
 LIDMARK='marks = text("TANDEM", height: 17 mm, font: bold, at: [0, 214 mm], align: center) + rect(96 mm, 2 mm, center: [0, 203 mm]) + repeat(rect(5 mm, 20 mm), at: [[0, 22 mm], [0, 58 mm], [0, 94 mm], [0, 126 mm]])'
-BASEH=45.2
+BASEH=38.2; FOOT=4
 simple('base','Storage base',SAGE,'''
   param half: count = 0 in 0..1 "0 = near half, 1 = far half"
-  param height = 45.2 mm in 39..52 mm "Height"
+  param height = 38.2 mm in 34..52 mm "Height"
   param wall = 3 mm in 2.4..4 mm "Wall and floor thickness"
   sketch plan on xy { outline = rect(199 mm, 290 mm, center: [0, 145 mm], corner: 8 mm) }
   block = extrude(plan, height)
   hollow = shell(open: block.top, wall: wall)
   // Blocks at both ends carry the runway plates and, lower down, the token bins.
   sketch plate_rest_plan on xy(1 mm) { rests = repeat(rect(14 mm, 9 mm), at: [[-60 mm, 6.5 mm], [0, 6.5 mm], [60 mm, 6.5 mm], [-60 mm, 283.5 mm], [0, 283.5 mm], [60 mm, 283.5 mm]]) }
-  plate_rests = extrude(plate_rest_plan, height - 9 mm)
+  plate_rests = extrude(plate_rest_plan, height - 8 mm)
   sketch bin_rest_plan on xy(1 mm) { rests = repeat(rect(23 mm, 9 mm), at: [[-85.5 mm, 6.5 mm], [85.5 mm, 6.5 mm], [-85.5 mm, 283.5 mm], [85.5 mm, 283.5 mm]]) & rect(198 mm, 289 mm, center: [0, 145 mm], corner: 7.5 mm) }
-  bin_rests = extrude(bin_rest_plan, height - 19.2 mm)
+  bin_rests = extrude(bin_rest_plan, height - 11 mm)
   // Side brackets carry the crossbar and take the bolts that join the halves.
   sketch bracket_plan on xy(1 mm) { brackets = repeat(rect(7.5 mm, 24 mm), at: [[-93.75 mm, 145 mm], [93.75 mm, 145 mm]]) }
-  brackets = extrude(bracket_plan, height - 19.6 mm)
-  sketch channel_plan on xy(height - 18.6 mm) { channel = rect(193 mm, 14.6 mm, center: [0, 145 mm]) }
+  brackets = extrude(bracket_plan, height - 11.4 mm)
+  sketch channel_plan on xy(height - 10.4 mm) { channel = rect(193 mm, 14.6 mm, center: [0, 145 mm]) }
   channel = cut(channel_plan, depth: 3.6 mm)
   sketch bolt_plan on xz(-145 mm) { bolts = repeat(circle(d: 3.4 mm), at: [[-93.4 mm, 8 mm], [93.4 mm, 8 mm], [-93.4 mm, 17 mm], [93.4 mm, 17 mm]]) }
   joint_bolts = cut(bolt_plan, depth: 14 mm, both: true)
@@ -408,30 +408,30 @@ simple('base','Storage base',SAGE,'''
   sketch tie_plan on xy(wall) { step = rect(176 mm, 40 mm, center: [0, 145 mm]) }
   tie_step = cut(tie_plan, depth: 1.4 mm)
   sketch gate_plan on xy(height) { gates = repeat(rect(57 mm, 8 mm), at: [[-44.5 mm, 1.5 mm], [44.5 mm, 1.5 mm]]) }
-  gates = cut(gate_plan, depth: 5.6 mm)
-  sketch near_boss_plan on xz(-72 mm) { pads = polygon([[-99 mm, 28.2 mm], [-102.7 mm, 32.2 mm], [-102.7 mm, 42.2 mm], [-99 mm, 42.2 mm]]) + polygon([[99 mm, 28.2 mm], [102.7 mm, 32.2 mm], [102.7 mm, 42.2 mm], [99 mm, 42.2 mm]]) }
+  gates = cut(gate_plan, depth: 4.6 mm)
+  sketch near_boss_plan on xz(-72 mm) { pads = polygon([[-99 mm, 21.2 mm], [-102.7 mm, 25.2 mm], [-102.7 mm, 35.2 mm], [-99 mm, 35.2 mm]]) + polygon([[99 mm, 21.2 mm], [102.7 mm, 25.2 mm], [102.7 mm, 35.2 mm], [99 mm, 35.2 mm]]) }
   near_bosses = extrude(near_boss_plan, 10 mm, both: true)
-  sketch near_pivot_plan on yz { hole = circle(d: 2.7 mm, center: [72 mm, 37.2 mm]) }
+  sketch near_pivot_plan on yz { hole = circle(d: 2.7 mm, center: [72 mm, 30.2 mm]) }
   near_pivots = cut(near_pivot_plan, depth: 230 mm, both: true)
-  sketch far_boss_plan on xz(-200 mm) { pads = polygon([[-99 mm, 28.2 mm], [-102.7 mm, 32.2 mm], [-102.7 mm, 42.2 mm], [-99 mm, 42.2 mm]]) + polygon([[99 mm, 28.2 mm], [102.7 mm, 32.2 mm], [102.7 mm, 42.2 mm], [99 mm, 42.2 mm]]) }
+  sketch far_boss_plan on xz(-200 mm) { pads = polygon([[-99 mm, 21.2 mm], [-102.7 mm, 25.2 mm], [-102.7 mm, 35.2 mm], [-99 mm, 35.2 mm]]) + polygon([[99 mm, 21.2 mm], [102.7 mm, 25.2 mm], [102.7 mm, 35.2 mm], [99 mm, 35.2 mm]]) }
   far_bosses = extrude(far_boss_plan, 10 mm, both: true)
-  sketch far_pivot_plan on yz { hole = circle(d: 2.7 mm, center: [200 mm, 37.2 mm]) }
+  sketch far_pivot_plan on yz { hole = circle(d: 2.7 mm, center: [200 mm, 30.2 mm]) }
   far_pivots = cut(far_pivot_plan, depth: 230 mm, both: true)
   foot_edge = chamfer(edges(block.bottom, block.sides), 1 mm)
   seam = split(by: xz(-145 mm), half: 1 - half)
-  frame pin_right = place(origin: [106.3 mm, [72 mm, 200 mm][half], 37.2 mm], z: [1, 0, 0], x: [0, 1, 0])
-  frame pin_left = place(origin: [-106.3 mm, [72 mm, 200 mm][half], 37.2 mm], z: [-1, 0, 0], x: [0, 1, 0])''')
+  frame pin_right = place(origin: [106.3 mm, [72 mm, 200 mm][half], 30.2 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame pin_left = place(origin: [-106.3 mm, [72 mm, 200 mm][half], 30.2 mm], z: [-1, 0, 0], x: [0, 1, 0])''')
 simple('tie','Floor tie plate',SAGE,'''
   sketch plan on xy { outline = rect(175.4 mm, 39.4 mm) }
   plate = extrude(plan, 1.4 mm)''')
 simple('crossbar','Crossbar',SAGE,'''
   // Lifts out, so flat parts can lie across the whole base.
-  sketch side_view on xz { outline = rect(192 mm, 4 mm, center: [0, 2 mm]) + rect(145 mm, 14.2 mm, center: [0, 7.1 mm]) }
+  sketch side_view on xz { outline = rect(192 mm, 4 mm, center: [0, 2 mm]) + rect(145 mm, 7 mm, center: [0, 3.5 mm]) }
   bar = extrude(side_view, 14 mm, both: true)''')
 def tray(n,title,cells):
     simple(n,title,CREAM,'''
   param length = 141.2 mm in 120..150 mm "Length"
-  param height = 18.2 mm in 14..24 mm "Height"
+  param height = 10 mm in 8..24 mm "Height"
   // rough: bin sizes are guesses. Measure your tokens.
   sketch plan on xy { outline = rect(22.6 mm, length, center: [0, length / 2], corner: 4 mm) }
   body = extrude(plan, height)
@@ -475,8 +475,8 @@ simple('lid_marks','Lid marks',CREAM,'''
 simple('latch','Side latch',GOLD,'''
   // Turning it hooks the lid and the storage base at the same time.
   sketch plan on yz {
-    body = circle(d: 16 mm) + rect(11 mm, 52 mm) + polygon([[8.370 mm, 33.572 mm], [6.127 mm, 34.053 mm], [3.857 mm, 34.384 mm], [1.570 mm, 34.564 mm], [-0.725 mm, 34.592 mm], [-3.016 mm, 34.468 mm], [-5.293 mm, 34.193 mm], [-7.548 mm, 33.767 mm], [-9.769 mm, 33.192 mm], [-11.947 mm, 32.472 mm], [-14.073 mm, 31.609 mm], [-9.518 mm, 21.377 mm], [-8.080 mm, 21.961 mm], [-6.607 mm, 22.448 mm], [-5.105 mm, 22.836 mm], [-3.580 mm, 23.125 mm], [-2.039 mm, 23.311 mm], [-0.490 mm, 23.395 mm], [1.061 mm, 23.376 mm], [2.608 mm, 23.254 mm], [4.144 mm, 23.030 mm], [5.661 mm, 22.705 mm]]) + polygon([[-8.370 mm, -33.572 mm], [-6.127 mm, -34.053 mm], [-3.857 mm, -34.384 mm], [-1.570 mm, -34.564 mm], [0.725 mm, -34.592 mm], [3.016 mm, -34.468 mm], [5.293 mm, -34.193 mm], [7.548 mm, -33.767 mm], [9.769 mm, -33.192 mm], [11.947 mm, -32.472 mm], [14.073 mm, -31.609 mm], [9.518 mm, -21.377 mm], [8.080 mm, -21.961 mm], [6.607 mm, -22.448 mm], [5.105 mm, -22.836 mm], [3.580 mm, -23.125 mm], [2.039 mm, -23.311 mm], [0.490 mm, -23.395 mm], [-1.061 mm, -23.376 mm], [-2.608 mm, -23.254 mm], [-4.144 mm, -23.030 mm], [-5.661 mm, -22.705 mm]])
-    slots = polygon([[0.000 mm, 30.800 mm], [-1.505 mm, 30.763 mm], [-3.006 mm, 30.653 mm], [-4.499 mm, 30.470 mm], [-5.982 mm, 30.213 mm], [-7.451 mm, 29.885 mm], [-8.902 mm, 29.485 mm], [-10.332 mm, 29.015 mm], [-11.737 mm, 28.476 mm], [-13.114 mm, 27.869 mm], [-14.460 mm, 27.195 mm], [-12.770 mm, 24.016 mm], [-11.581 mm, 24.611 mm], [-10.365 mm, 25.148 mm], [-9.124 mm, 25.624 mm], [-7.862 mm, 26.039 mm], [-6.580 mm, 26.392 mm], [-5.283 mm, 26.682 mm], [-3.973 mm, 26.908 mm], [-2.654 mm, 27.070 mm], [-1.329 mm, 27.168 mm], [0.000 mm, 27.200 mm]]) + circle(d: 3.6 mm, center: [0.000 mm, 29.000 mm]) + polygon([[-0.000 mm, -30.800 mm], [1.505 mm, -30.763 mm], [3.006 mm, -30.653 mm], [4.499 mm, -30.470 mm], [5.982 mm, -30.213 mm], [7.451 mm, -29.885 mm], [8.902 mm, -29.485 mm], [10.332 mm, -29.015 mm], [11.737 mm, -28.476 mm], [13.114 mm, -27.869 mm], [14.460 mm, -27.195 mm], [12.770 mm, -24.016 mm], [11.581 mm, -24.611 mm], [10.365 mm, -25.148 mm], [9.124 mm, -25.624 mm], [7.862 mm, -26.039 mm], [6.580 mm, -26.392 mm], [5.283 mm, -26.682 mm], [3.973 mm, -26.908 mm], [2.654 mm, -27.070 mm], [1.329 mm, -27.168 mm], [-0.000 mm, -27.200 mm]]) + circle(d: 3.6 mm, center: [-0.000 mm, -29.000 mm])
+    body = circle(d: 16 mm) + rect(11 mm, 46 mm) + polygon([[8.445 mm, 30.451 mm], [6.219 mm, 30.982 mm], [3.961 mm, 31.351 mm], [1.681 mm, 31.555 mm], [-0.607 mm, 31.594 mm], [-2.891 mm, 31.467 mm], [-5.161 mm, 31.176 mm], [-7.404 mm, 30.720 mm], [-9.607 mm, 30.104 mm], [-11.761 mm, 29.330 mm], [-13.853 mm, 28.402 mm], [-8.943 mm, 18.335 mm], [-7.592 mm, 18.934 mm], [-6.202 mm, 19.434 mm], [-4.780 mm, 19.832 mm], [-3.332 mm, 20.126 mm], [-1.867 mm, 20.314 mm], [-0.392 mm, 20.396 mm], [1.085 mm, 20.371 mm], [2.557 mm, 20.239 mm], [4.015 mm, 20.001 mm], [5.452 mm, 19.658 mm]]) + polygon([[-8.445 mm, -30.451 mm], [-6.219 mm, -30.982 mm], [-3.961 mm, -31.351 mm], [-1.681 mm, -31.555 mm], [0.607 mm, -31.594 mm], [2.891 mm, -31.467 mm], [5.161 mm, -31.176 mm], [7.404 mm, -30.720 mm], [9.607 mm, -30.104 mm], [11.761 mm, -29.330 mm], [13.853 mm, -28.402 mm], [8.943 mm, -18.335 mm], [7.592 mm, -18.934 mm], [6.202 mm, -19.434 mm], [4.780 mm, -19.832 mm], [3.332 mm, -20.126 mm], [1.867 mm, -20.314 mm], [0.392 mm, -20.396 mm], [-1.085 mm, -20.371 mm], [-2.557 mm, -20.239 mm], [-4.015 mm, -20.001 mm], [-5.452 mm, -19.658 mm]])
+    slots = polygon([[0.000 mm, 27.800 mm], [-1.455 mm, 27.762 mm], [-2.906 mm, 27.648 mm], [-4.349 mm, 27.458 mm], [-5.780 mm, 27.193 mm], [-7.195 mm, 26.853 mm], [-8.591 mm, 26.439 mm], [-9.963 mm, 25.954 mm], [-11.307 mm, 25.397 mm], [-12.621 mm, 24.770 mm], [-13.900 mm, 24.076 mm], [-12.100 mm, 20.958 mm], [-10.987 mm, 21.562 mm], [-9.843 mm, 22.108 mm], [-8.673 mm, 22.593 mm], [-7.478 mm, 23.016 mm], [-6.263 mm, 23.375 mm], [-5.031 mm, 23.671 mm], [-3.786 mm, 23.902 mm], [-2.530 mm, 24.067 mm], [-1.267 mm, 24.167 mm], [0.000 mm, 24.200 mm]]) + circle(d: 3.6 mm, center: [0, 26 mm]) + polygon([[-0.000 mm, -27.800 mm], [1.455 mm, -27.762 mm], [2.906 mm, -27.648 mm], [4.349 mm, -27.458 mm], [5.780 mm, -27.193 mm], [7.195 mm, -26.853 mm], [8.591 mm, -26.439 mm], [9.963 mm, -25.954 mm], [11.307 mm, -25.397 mm], [12.621 mm, -24.770 mm], [13.900 mm, -24.076 mm], [12.100 mm, -20.958 mm], [10.987 mm, -21.562 mm], [9.843 mm, -22.108 mm], [8.673 mm, -22.593 mm], [7.478 mm, -23.016 mm], [6.263 mm, -23.375 mm], [5.031 mm, -23.671 mm], [3.786 mm, -23.902 mm], [2.530 mm, -24.067 mm], [1.267 mm, -24.167 mm], [-0.000 mm, -24.200 mm]]) + circle(d: 3.6 mm, center: [0, -26 mm])
     outline = body - slots - circle(d: 3.4 mm)
   }
   plate = extrude(plan, 3 mm)
@@ -485,7 +485,7 @@ simple('game_flat','Boards, booklets and screens','#8d7b5c','''
   // rough: a stand-in for your flat game parts. It isn't printed.
   param width = 178 mm in 120..180 mm "Width"
   param length = 250 mm in 150..268 mm "Length"
-  param thick = 11.5 mm in 2..20 mm "Stack height"
+  param thick = 11 mm in 2..18 mm "Stack height"
   sketch plan on xy { outline = rect(width, length) }
   stack = extrude(plan, thick)''',mat='Greyboard" (density: 700 kg/m3) //',how='  bought\n  designation "From your copy of the game"\n')
 simple('strip_stack','Spare track strips','#27405f','''
@@ -507,13 +507,13 @@ def guide(n,title,y0,y1,holes,stop):
 guide('guide_front','Track guide, front',22,156,'[[22.5 mm, 62 mm], [-22.5 mm, 62 mm], [0, 132.5 mm]]',True)
 guide('guide_back','Track guide, back',156.2,290,'[[22.5 mm, 180 mm], [-22.5 mm, 180 mm], [22.5 mm, 268 mm], [-22.5 mm, 268 mm]]',False)
 simple('keyswitch','Mini key switch','#c9ccd0','''
-  // rough: 12 mm barrel, 28 mm deep. Origin is the deck's underside.
+  // rough: 12 mm barrel, 29 mm deep. Origin is the deck's underside.
   sketch barrel_plan on xy(5 mm) { outline = circle(d: 11.8 mm) }
-  barrel = extrude(barrel_plan, 27 mm, down: true)
+  barrel = extrude(barrel_plan, 31 mm, down: true)
   sketch face_plan on xy(3 mm) { outline = circle(d: 16 mm) }
   face = extrude(face_plan, 4 mm)
   sketch nut_plan on xy { outline = ngon(6, across: 15 mm) }
-  nut = extrude(nut_plan, 2.4 mm, down: true)''',mat='1018 steel',how='  bought\\n  designation "Mini locking key switch, 12 mm hole, Jaycar SM1034 (confirm it latches)"\\n'.replace('\\\\n','\\n'))
+  nut = extrude(nut_plan, 2.4 mm, down: true)''',mat='1018 steel',how='  bought\\n  designation "Mini barrel key switch, 12 mm hole, Jaycar SM1027"\\n'.replace('\\\\n','\\n'))
 simple('key','Switch key','#d9dce0','''
   // The origin is on the barrel's face.
   sketch bow_plan on xz { bow = slot(from: [0, 13 mm], to: [0, 15 mm], width: 13 mm) + rect(5 mm, 9 mm, center: [0, 4.5 mm]) - circle(d: 3.4 mm, center: [0, 17 mm]) }
@@ -600,7 +600,7 @@ for sx,s in((-1,'left'),(1,'right')):
 put('key_switches','keyswitch',[(x,222,H) for x in(-85.5,85.5)])
 A.append('  use keys = part("key.part", copies: 2)')
 for i,x in enumerate((-85.5,85.5)):
-    J.append(f'  frame ky{i} = place(origin: [{x} mm - packed * {x+84.7:.1f} mm, 222 mm - packed * {222-(8+i*25)} mm, {H+7.1} mm - packed * {H+7.1+45.2-31.2:.1f} mm], z: [0, packed, 1 - packed], x: [1, 0, 0])')
+    J.append(f'  frame ky{i} = place(origin: [{x} mm - packed * {x+84.7:.1f} mm, 222 mm - packed * {222-(8+i*25)} mm, {H+7.1} mm - packed * {H+7.1+BASEH-32.2:.1f} mm], z: [0, packed, 1 - packed], x: [1, 0, 0])')
     J.append(f'  joint {("power_left","power_right")[i]} = revolute(ky{i}, keys[{i}].base, limit: -90..0 deg, at: 0 deg, same_way: true)')
 put('wing','wing',[(0,YC,H+3+7.4)],joint='tilt')
 
@@ -638,13 +638,13 @@ def bput(use,file,places,inner=None,args='',flip=False):
     A.append(f'  use {use} = {"assembly" if inner else "part"}("{file}.{"asm" if inner else "part"}"{args}{f", copies: {c}" if c>1 else ""})')
     for i,(x,y,z) in enumerate(places):
         n+=1; me=use+(f'[{i}]' if c>1 else '')+(f'.{inner}' if inner else '')
-        J.append(f'  frame f{n} = place(origin: [{x} mm, {y} mm + (1 - packed) * 290.6 mm, {z-4:.3f} mm - packed * {BASEH-4:.1f} mm], z: [0, 0, 1], x: [1, 0, 0])')
+        J.append(f'  frame f{n} = place(origin: [{x} mm, {y} mm + (1 - packed) * 290.6 mm, {z-FOOT:.3f} mm - packed * {BASEH-FOOT:.1f} mm], z: [0, 0, 1], x: [1, 0, 0])')
         J.append(f'  joint j{n} = fixed(f{n}, {me}.base, same_way: true)')
 bput('base_near','base',[(0,0,0)],args=', half: 0'); bput('base_far','base',[(0,0,0)],args=', half: 1')
-bput('floor_tie','tie',[(0,145,1.6)]); bput('crossbar','crossbar',[(0,145,23)])
-bput('runway_near','runway_half',[(0,3.6,37.2)],inner='plate'); bput('runway_far','runway_half',[(0,145.2,37.2)],inner='plate')
-bput('bins_long','bin_long',[(-84.7,3.6,27),(84.7,145.2,27)]); bput('bins_split','bin_split',[(84.7,3.6,27),(-84.7,145.2,27)])
-bput('flat_parts','game_flat',[(0,145,3)]); bput('spare_strips','strip_stack',[(x,145,14.5) for x in(-52,0,52)])
+bput('floor_tie','tie',[(0,145,1.6)]); bput('crossbar','crossbar',[(0,145,24.2)])
+bput('runway_near','runway_half',[(0,3.6,31.2)],inner='plate'); bput('runway_far','runway_half',[(0,145.2,31.2)],inner='plate')
+bput('bins_long','bin_long',[(-84.7,3.6,28.2),(84.7,145.2,28.2)]); bput('bins_split','bin_split',[(84.7,3.6,28.2),(-84.7,145.2,28.2)])
+bput('flat_parts','game_flat',[(0,145,3)]); bput('spare_strips','strip_stack',[(x,145,14) for x in(-52,0,52)])
 for h,nm in((0,'front'),(1,'back')):
     sub('lid_'+nm,'Lid '+nm,f'lid = part("lid.part", half: {h})',f'lid_marks = part("lid_marks.part", half: {h})',0)
     A.append(f'  use lid_{nm} = assembly("lid_{nm}.asm")')
@@ -655,9 +655,9 @@ for i,p in enumerate(f'{a}.pin_{s}' for a in('base_near','base_far','lid_front.l
     J.append(f'  joint pin{i} = fixed({p}, latch_pins[{i}].base, same_way: true)')
 A.append('  use latches = part("latch.part", copies: 4)'); A.append('  use latch_pivots = part("screw.part", length: 16 mm, copies: 4)')
 for i,(s,y) in enumerate((s,y) for s in(-1,1) for y in(72,200)):
-    J.append(f'  frame la{i} = place(origin: [{s*102.9} mm, {y} mm, 21 mm], z: [{s}, 0, 0], x: [0, {s}, 0])')
+    J.append(f'  frame la{i} = place(origin: [{s*102.9} mm, {y} mm, 18 mm], z: [{s}, 0, 0], x: [0, {s}, 0])')
     J.append(f'  joint latch_{i+1} = revolute(la{i}, latches[{i}].pivot, limit: -90..0 deg, at: (packed - 1) * 90 deg, same_way: true)')
-    J.append(f'  frame lp{i} = place(origin: [{s*106.3} mm, {y} mm, 21 mm], z: [{s}, 0, 0], x: [0, 1, 0])')
+    J.append(f'  frame lp{i} = place(origin: [{s*106.3} mm, {y} mm, 18 mm], z: [{s}, 0, 0], x: [0, 1, 0])')
     J.append(f'  joint latch_pivot_{i} = fixed(lp{i}, latch_pivots[{i}].base, same_way: true)')
 simple('strip_blank','Your track strip','#27405f','''
   // rough: a plain stand-in for the strips from your own game. It isn't printed.
@@ -672,7 +672,7 @@ simple('strip_blank','Your track strip','#27405f','''
 q=P+'/strip_blank.part.txt'; x=open(q).read().replace(' //"',''); open(q,'w').write(x)
 for i,nm in enumerate(('approach','altitude')):
     A.append(f'  use {nm}_strip = part("strip_blank.part")')
-    J.append(f'  frame {nm}_way = place(origin: [{(-CX,CX)[i]} mm + packed * {((-52,0)[i]-(-CX,CX)[i])} mm, 253 mm - packed * {253-43.5} mm, {H-3.1} mm - packed * {H-3.1+45.2-20.5:.1f} mm], z: [0, -1, 0], x: [1, 0, 0])')
+    J.append(f'  frame {nm}_way = place(origin: [{(-CX,CX)[i]} mm + packed * {((-52,0)[i]-(-CX,CX)[i])} mm, 253 mm - packed * {253-43.5} mm, {H-3.1} mm - packed * {H-3.1+BASEH-20:.1f} mm], z: [0, -1, 0], x: [1, 0, 0])')
     J.append(f'  joint {nm} = prismatic({nm}_way, {nm}_strip.way, limit: 0..174 mm, at: 0 mm, same_way: true)')
 J=[j.replace('same_way: true)','same_way: true)') for j in J]
 w('main.asm','\n'.join(A+J+['  fit deck_threads = threaded(deck_screws, case_front)','  fit deck_threads_b = threaded(deck_screws, case_back)','  fit bezel_a = threaded(bezel_screws, panel_back.deck)','  fit pins_a = threaded(latch_pins, base_near)','  fit pins_b = threaded(latch_pins, base_far)','  fit pins_c = threaded(latch_pins, lid_front.lid)','  fit pins_d = threaded(latch_pins, lid_back.lid)','  pose left_bank = [tilt: 40 deg]','}']))
