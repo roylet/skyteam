@@ -1,0 +1,11 @@
+partdown 3
+part "Your track strips" {
+  material "Greyboard" (density: 700 kg/m3)
+  color "#27405f"
+  bought
+  designation "From your copy of the game"
+  // rough: a stand-in for half of your spare strips. It isn't printed.
+  sketch plan on xy { outline = rect(51 mm, 236 mm) }
+  stack = extrude(plan, 21 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

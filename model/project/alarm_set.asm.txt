@@ -1,7 +1,0 @@
-partdown 3
-assembly "Alarm panel" {
-  use body = part("alarm.part")
-  use marks = part("alarm_marks.part")
-  frame top = place(origin: [0, 0, 2.4 mm], z: [0, 0, 1], x: [1, 0, 0])
-  joint on_top = fixed(top, marks.base, same_way: true)
-}

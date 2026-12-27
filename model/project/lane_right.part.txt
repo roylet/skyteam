@@ -4,13 +4,13 @@ part "Lane cover, right" {
   color "#7f9c8a"
   made by print(walls: 3, infill: 20)
   or made by print(process: "SLS"), material "PA12"
-  // Glued onto the case ledges. A track strip slides underneath it, and a token drawer on top of it.
-  sketch plan on xy { plate = rect(55.8 mm, 197.6 mm, center: [57.30 mm, 103.60 mm]) + rect(52.2 mm, 17.0 mm, center: [57.30 mm, 198.50 mm]) - repeat(rect(8 mm, 6.8 mm), at: [[85.200 mm, 28.500 mm], [85.200 mm, 57.700 mm], [85.200 mm, 124.300 mm], [85.200 mm, 200.000 mm]]) }
+  // Glued onto the case ledges. A track strip slides underneath it.
+  sketch plan on xy { plate = rect(55.8 mm, 197.6 mm, center: [57.30 mm, 103.60 mm]) + rect(52.2 mm, 17.0 mm, center: [57.30 mm, 198.50 mm]) - repeat(rect(8 mm, 6.8 mm), at: [[85.200 mm, 28.500 mm], [85.200 mm, 66.000 mm], [85.200 mm, 116.000 mm], [85.200 mm, 200.000 mm]]) }
   plate = extrude(plan, 1.4 mm)
-  sketch wall_plan on xy { wall = rect(22.4 mm, 2.0 mm, center: [72.20 mm, 206.00 mm]) }
-  wall = extrude(wall_plan, 14.1 mm)
-  // Low rails and an end stop guide the drawer.
-  sketch rail_plan on xy { rails = rect(1.2 mm, 162.0 mm, center: [61.60 mm, 125.00 mm]) + rect(0.8 mm, 146.0 mm, center: [31.60 mm, 117.00 mm]) + rect(31.0 mm, 1.2 mm, center: [46.70 mm, 43.60 mm]) }
-  rails = extrude(rail_plan, 4.4 mm)
+  // The back wall is low near the middle, to clear the last arc lamp above it.
+  sketch wall_plan on xy { wall = rect(52.2 mm, 2.0 mm, center: [57.30 mm, 206.00 mm]) }
+  wall = extrude(wall_plan, 8 mm)
+  sketch high_plan on xy { high = rect(34.4 mm, 2.0 mm, center: [66.20 mm, 206.00 mm]) }
+  high = extrude(high_plan, 15.5 mm)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

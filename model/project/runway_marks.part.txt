@@ -1,0 +1,10 @@
+partdown 3
+part "Runway marks" {
+  material "PLA"
+  color "#efe6d0"
+  made by print(walls: 3, infill: 25, multicolor: true, piece: "runway")
+  or made by print(process: "SLS"), material "PA12"
+  sketch plan on xy { marks = repeat(rect(5 mm, 20 mm), at: [[0, 24 mm], [0, 64 mm], [0, 104 mm], [0, 144 mm], [0, 184 mm]]) + repeat(rect(5 mm, 13 mm), at: row(from: [-72 mm, 233 mm], to: [72 mm, 233 mm], count: 13)) }
+  marks = extrude(plan, 0.6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

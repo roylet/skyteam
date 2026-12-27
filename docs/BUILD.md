@@ -2,30 +2,32 @@
 
 ## Measure first
 
-The model guesses these sizes. **Measure your box first**, because everything has to fit inside it. If something differs, change the named setting in the model.
+The model guesses these sizes. **Measure your lid and your parts first.** If something differs, change the named setting in the model.
+
+The console and its storage tray replace the bottom half of the box. The original lid goes over them.
 
 | Measure | Model needs or uses |
 |---|---|
-| Inside length of the box bottom | at least 246 mm |
-| Inside width of the box bottom | at least 177 mm |
-| Inside height with the lid on | 48.4 mm (52 mm outside, less two card layers) |
-| All flat parts in one pile, base game and Turbulence | up to about 20 mm, plus 3 mm for the alarm panel. Less if your box is shallower |
-| Longest track strip | up to 238 mm to store under the console. Longer ones go in the pile |
-| Alarm tokens | up to 45 x 24 mm (settings: Alarm token slot) |
-| Other tokens | up to 25 mm wide and 5 mm deep to fit the drawers |
+| Inside of the box lid | at least 246 x 177 mm. The lid's height doesn't matter |
+| All track strips, split into two side-by-side stacks | each stack up to 21 mm thick and 238 mm long |
+| Module boards, rulebooks and Flight Log, stacked on the strips | up to about 6 mm thick, 104 mm wide and 240 mm long |
+| Alarm tokens | up to 49 x 31 mm |
+| Token bays | 31 mm wide and 17.6 mm deep |
 | Width of the game's track strips | up to 52 mm |
-| Thickness of the track strips | up to 2.4 mm |
+| Thickness of the track strips | up to 1.9 mm |
 | Length of one space on a strip | 29 mm (36 mm shows) |
 | Your dice | 16 mm (setting: Dice size) |
 | Coffee tokens | up to 16.5 mm (setting: Coffee token spot) |
 | Reroll tokens | up to 21 mm (setting: Reroll token spot) |
-| Slide switch | screws 19 mm apart, body up to 7 x 23 mm, 10.6 mm deep with tags, knob 6.6 mm tall and 3.8 x 4 mm |
+| Toggle switch | bush up to 6.4 mm across, no more than 14 mm deep under the panel with tags, no more than 16 mm tall above it with the lever |
 | Key switch | 12.2 mm hole, face up to 15 mm wide and 2.4 mm thick, nut up to 15 mm |
 | 3 x AAA holder | up to 51 x 39 x 14.5 mm |
 | LED spacing on the strip | 16.67 mm (60 per metre) |
 | LED strip thickness, with its sleeve | 3.5 mm |
 
-If the pile is a little too thick, the box still works: the lid just sits higher.
+If your cards are thicker, raise the settings **Well depth** and **Height** by the same amount. The lid then sits higher by that much.
+
+Anything wider than 104 mm won't fit the well. Lay it on top of the runway cover, under the lid.
 
 ## Shopping list
 
@@ -34,7 +36,7 @@ See [SHOPPING.md](SHOPPING.md).
 ## Printing
 
 - You need a printer with a 256 mm bed. The deck and case are single pieces 243 mm long.
-- About 310 g of PLA, plus 4 g of clear PETG for the 24 lenses. Nothing needs supports. The case bridges up to 50 mm, just above the two track lanes at the front.
+- About 500 g of PLA, plus 4 g of clear PETG for the 24 lenses. Nothing needs supports. The case bridges up to 50 mm above the two track lanes, and the token bays bridge up to 32 mm.
 - Two-colour deck without a multicolour printer: print `panel` in sage and change to cream at 3.0 mm height.
 - Two-colour tiles: print the first 1.6 mm in cream, then change to the tile's colour. The engraved labels then show cream.
 - Horizon sky and ground: print the first 1.2 mm in blue or brown, then change to white for the lines.
@@ -43,7 +45,7 @@ See [SHOPPING.md](SHOPPING.md).
 
 ## Wiring
 
-All switches share one ground wire. Each one connects its own pin to ground when on. Use a slide switch's centre tag for the pin and an outer tag in the same row for ground. Use a multimeter to pick the outer tag that connects when the knob is pushed away from you. The second row of tags is spare.
+All switches share one ground wire. Each one connects its own pin to ground when on. Use a toggle's centre tag for the pin and one outer tag for ground. Use a multimeter to pick the outer tag that connects when the lever is where you want ON to be. The other tag is spare.
 
 | Nano pin | Goes to |
 |---|---|
@@ -108,31 +110,32 @@ At power-on a white dot runs through all 29 LEDs, including five behind the deck
 
 1. Glue the tiles into their seats. Push the lenses up from under the deck: 13 short ones, and 11 tall ones for the arc.
 2. Glue the sky and ground into the round seat. Lay the bezel on the deck.
-3. Fit the arc carrier under the deck, and drive the three M3 x 10 bezel screws gently down through the bezel and deck into the carrier, where they cut their own thread. Don't use longer screws or nuts, or the token drawers will hit them.
+3. Fit the arc carrier under the deck, and drive the three M3 x 10 bezel screws gently down through the bezel and deck into the carrier, where they cut their own thread.
 4. Fit the aircraft with an M3 x 10 screw and a nylon-insert nut underneath. Tighten until it turns but stays where you leave it.
-5. Fix the 10 slide switches under the deck with M2 x 8 screws and nuts.
+5. Fit the 10 toggles with their own nuts, levers moving left and right. On the left edge, gear and brake switches alternate, each beside its own lamp.
 6. Stick each LED strip to its bar, LEDs facing the deck. The 6-LED bar goes on the left, the 7-LED bar on the right, the 5-LED bar in the middle. Screw them on with M3 x 12 screws and nuts.
 7. Glue the two lane covers onto the ledges in the case, low wall at the back. Check that a track strip slides freely underneath before the glue sets.
 8. Fit the two key switches through the front edge.
 9. Seat the Nano on its two blocks, with its USB socket at the front opening. Hold it with a little hot glue.
-10. Solder the switches, strips, fuse and power wires, and test everything with the deck lying beside the case. Tape every wire up against the deck, clear of the battery bay and the two drawers. Then slide the drawers in from the back and check that they run freely.
+10. Solder the switches, strips, fuse and power wires, and test everything with the deck lying beside the case. Keep the wires off the lane covers' openings and out of the battery bay.
 11. Stick the battery holder to the hatch, with its leads inside the case. Fix the hatch with two countersunk M3 x 8 screws. Their heads must sit flush.
 12. Lower the deck and fit the 9 M3 x 10 screws gently, since they cut their own thread.
 
-In play, lay each track strip on the table and slide it toward you under the console. The current space shows in the cutout at the back corner. Lift or remove its planes before you move it on, as the rules already require.
+13. Glue the two token bays to the sides of the storage well, tops level. Do it with the tray sitting on the console, so it dries at the right height, and keep glue off the console.
+
+In play, lay the runway cover on the table behind the console. Put each track strip in its groove and slide it toward you under the console. The current space shows in the cutout at the back corner. Lift or remove its planes before you move it on, as the rules already require.
 
 ## Packing it away
 
-Everything goes back in the original box, with its own lid on top.
+The console becomes the bottom of the box, and your original lid goes on top.
 
 1. Turn both keys off and take them out.
-2. Lay the boards, booklets, screens and spare strips flat in the box.
-3. Put planes, penguins, interns and other small tokens in the two drawers. Lay the alarm panel, with its tokens, on the pile. Two track strips can stay in their lanes under the console.
-4. Set the console on the pile, keyholes toward one short side.
-5. Drop the dice and keys into the two open corners. Each corner holds up to six dice.
-6. Put the original lid on.
+2. Put the tray on the console. It straddles the switches and the horizon.
+3. Lay the track strips in the middle well in two stacks, then the module boards and booklets on top.
+4. Put dice in the two back corners: five on the left, four on the right. Tokens and keys go in the other bays.
+5. Lay the runway cover on top, then fit the original lid.
 
-Store it flat, because the dice and console are held only by the box.
+The closed box is about 63 mm high. The lid stops about 11 mm above the table, so a band of the console shows below it. Carry it with a hand underneath or a strap around it, because the lid sits loosely over the console and nothing latches. The unused bottom half of your box isn't needed.
 
 ## How it covers the rules
 
@@ -153,8 +156,8 @@ Checked against the publisher's Landing Procedure and Flight Log booklets (June 
 | Module | Where it goes |
 |---|---|
 | Traffic die | With the other dice, in a back corner |
-| Intern tokens, planes | Token drawers |
-| Special ability cards | In the flat pile |
+| Intern tokens, planes | Token bays |
+| Special ability cards | In the storage well |
 | Kerosene, kerosene leak | Its own board, left of the console |
 | Wind | Its own ring, right of the console. Add its number to your speed yourself |
 | Intern | Its own board, in front of the console |
@@ -170,13 +173,11 @@ Checked against the publisher's Turbulence rulebook (August 2024). It needs no c
 |---|---|
 | 10 approach and 2 altitude tracks (A to D) | Slide under the console like the base game's strips |
 | Altitude 5000, Total Trust, Turbulence, Bad Visibility | Rules printed on the strips. Nothing to add |
-| Alarms | The printed alarm panel holds the 6 tokens, with room for a die on each. Stand it beside the console. It isn't lit |
-| Penguin tokens | Stand on the strips in place of planes. Stored in the drawers |
+| Alarms | The game's own alarm board and tokens, beside the console. Stored in the well and the token bays |
+| Penguin tokens | Stand on the strips in place of planes. Stored in the token bays |
 | TER Lajes, engines out | Intern tokens go on the two THRUST spaces |
 | WAW Warsaw, gear stuck | Intern tokens go on the GEAR spaces. Leave the gear switches off, so the blue marker stays between 4 and 5 |
 | NZIR Ice Runway | Turn the game's wind ring around, as the rulebook shows |
-| 2 spare switches | Not needed. Stored in the drawers |
+| 2 spare switches | Not needed. Stored in the token bays |
 
 While an alarm is active, its switches and lights still work, so the players must remember not to use them.
-
-To save height, you can leave out the game's own alarm board and main control panel. Tandem replaces both.

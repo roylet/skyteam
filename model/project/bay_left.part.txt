@@ -1,0 +1,23 @@
+partdown 3
+part "Token bays, left" {
+  material "PLA"
+  color "#7f9c8a"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // Glued to the side of the well. Its hollow underside stands over the switch levers.
+  // rough: bay sizes are guesses. Measure your tokens.
+  param height = 35.2 mm in 26..44 mm "Height"
+  sketch plan on xy { outline = rect(34.2 mm, 243.0 mm, center: [-70.70 mm, 121.50 mm], corner: 1.6 mm) }
+  body = extrude(plan, height)
+  sketch bay_plan on xy(height) { bays = rect(17.4 mm, 83.4 mm, center: [-77.70 mm, 199.90 mm], corner: 1.6 mm) + rect(13.0 mm, 83.4 mm, center: [-61.30 mm, 199.90 mm], corner: 1.6 mm) + rect(31.6 mm, 51.6 mm, center: [-70.60 mm, 27.20 mm], corner: 1.6 mm) + rect(31.6 mm, 102.8 mm, center: [-70.60 mm, 105.60 mm], corner: 1.6 mm) }
+  bays = cut(bay_plan, depth: height - 17.6 mm)
+  sketch under_plan on xy(16.2 mm) { under = rect(31.6 mm, 240.2 mm, center: [-70.60 mm, 121.50 mm], corner: 1.6 mm) }
+  under = cut(under_plan, depth: 16.2 mm)
+  // Arches clear the deck screws.
+  sketch arch_plan on xy(2.6 mm) { arches = repeat(rect(8 mm, 7 mm), at: [[-86.000 mm, 28.500 mm], [-86.000 mm, 66.000 mm], [-86.000 mm, 116.000 mm], [-86.000 mm, 200.000 mm]]) }
+  arches = cut(arch_plan, depth: 2.6 mm)
+  // The inner wall stands on small feet between the raised dice tiles.
+  sketch gap_plan on xy(2.6 mm) { gap = rect(3 mm, 240.2 mm, center: [-54.2 mm, 121.5 mm]) - repeat(rect(4 mm, 2.4 mm), at: [[-54.200 mm, 26.800 mm], [-54.200 mm, 60.400 mm], [-54.200 mm, 93.700 mm], [-54.200 mm, 127.000 mm], [-54.200 mm, 162.000 mm], [-54.200 mm, 196.400 mm], [-54.200 mm, 215.000 mm]]) }
+  gap = cut(gap_plan, depth: 2.6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

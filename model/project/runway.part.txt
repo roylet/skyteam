@@ -1,0 +1,15 @@
+partdown 3
+part "Runway cover" {
+  material "PLA"
+  color "#7f9c8a"
+  made by print(walls: 3, infill: 25, multicolor: true, piece: "runway")
+  or made by print(process: "SLS"), material "PA12"
+  // Covers the tray in storage. In play it lies behind the console and keeps the strips straight.
+  sketch plan on xy { outline = rect(175.6 mm, 243 mm, center: [0, 121.5 mm], corner: 5 mm) }
+  plate = extrude(plan, 2.4 mm)
+  sketch lane_plan on xy(2.4 mm) { lanes = repeat(rect(52.6 mm, 223 mm, center: [0, 111.5 mm]), at: [[-57.3 mm, -0.1 mm], [57.3 mm, -0.1 mm]]) }
+  lanes = cut(lane_plan, depth: 1.8 mm)
+  sketch mark_plan on xy(2.4 mm) { marks = repeat(rect(5 mm, 20 mm), at: [[0, 24 mm], [0, 64 mm], [0, 104 mm], [0, 144 mm], [0, 184 mm]]) + repeat(rect(5 mm, 13 mm), at: row(from: [-72 mm, 233 mm], to: [72 mm, 233 mm], count: 13)) }
+  marks = cut(mark_plan, depth: 0.6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

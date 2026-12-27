@@ -4,7 +4,7 @@ part "Case" {
   color "#7f9c8a"
   made by print(walls: 3, infill: 20)
   or made by print(process: "SLS"), material "PA12"
-  param height = 17 mm in 17..24 mm "Case height under the deck"
+  param height = 18.4 mm in 18..24 mm "Case height under the deck"
   // The two track strips slide on the table, through the gaps on either side of the middle.
   sketch floor_plan on xy { floor = rect(62 mm, 243 mm, center: [0, 121.5 mm], corner: 2 mm) + repeat(rect(4.4 mm, 207 mm, corner: 2 mm), at: [[-85.8 mm, 103.5 mm], [85.8 mm, 103.5 mm]]) + rect(172 mm, 5 mm, center: [0, 2.5 mm], corner: 2 mm) }
   floor = extrude(floor_plan, 1.6 mm)
@@ -18,7 +18,7 @@ part "Case" {
   sketch ledge_plan on xy { ledges = repeat(rect(3 mm, 239 mm), at: [[-29.5 mm, 121.5 mm], [29.5 mm, 121.5 mm]]) + repeat(rect(3.8 mm, 201 mm), at: [[-85.5 mm, 103.5 mm], [85.5 mm, 103.5 mm]]) + rect(168 mm, 3 mm, center: [0, 3.5 mm]) }
   ledges = extrude(ledge_plan, 2.8 mm)
   // Posts take the deck screws, which cut their own thread in the 2.7 mm holes.
-  sketch post_plan on xy(2.6 mm) { posts = repeat(rect(6 mm, 6 mm, corner: 1 mm), at: [[-85.000 mm, 28.500 mm], [-85.000 mm, 57.700 mm], [-85.000 mm, 124.300 mm], [-85.000 mm, 200.000 mm], [85.000 mm, 28.500 mm], [85.000 mm, 57.700 mm], [85.000 mm, 124.300 mm], [85.000 mm, 200.000 mm]]) & rect(175 mm, 300 mm, center: [0, 100 mm]) - rect(164.0 mm, 300 mm, center: [0, 100 mm]) }
+  sketch post_plan on xy(2.6 mm) { posts = repeat(rect(6 mm, 6 mm, corner: 1 mm), at: [[-85.600 mm, 28.500 mm], [-85.600 mm, 66.000 mm], [-85.600 mm, 116.000 mm], [-85.600 mm, 200.000 mm], [85.600 mm, 28.500 mm], [85.600 mm, 66.000 mm], [85.600 mm, 116.000 mm], [85.600 mm, 200.000 mm]]) & rect(175 mm, 300 mm, center: [0, 100 mm]) - rect(165.2 mm, 300 mm, center: [0, 100 mm]) }
   posts = extrude(post_plan, height - 2.6 mm)
   sketch rest_plan on xy { rests = circle(d: 7 mm, center: [0, 238 mm]) + repeat(circle(d: 6 mm), at: [[-24 mm, 74 mm], [24 mm, 74 mm], [-24 mm, 124 mm], [24 mm, 124 mm]]) }
   rests = extrude(rest_plan, height)
@@ -33,7 +33,7 @@ part "Case" {
   rebate = cut(rebate_plan, depth: 2.1 mm)
   sketch boss_hole_plan on xy(8 mm) { holes = repeat(circle(d: 2.7 mm), at: [[-20 mm, 235.4 mm], [20 mm, 188 mm]]) }
   boss_holes = cut(boss_hole_plan, depth: 8 mm)
-  sketch post_hole_plan on xy(height) { holes = repeat(circle(d: 2.7 mm), at: [[-85.000 mm, 28.500 mm], [-85.000 mm, 57.700 mm], [-85.000 mm, 124.300 mm], [-85.000 mm, 200.000 mm], [85.000 mm, 28.500 mm], [85.000 mm, 57.700 mm], [85.000 mm, 124.300 mm], [85.000 mm, 200.000 mm], [0.000 mm, 238.000 mm]]) }
+  sketch post_hole_plan on xy(height) { holes = repeat(circle(d: 2.7 mm), at: [[-85.200 mm, 28.500 mm], [-85.200 mm, 66.000 mm], [-85.200 mm, 116.000 mm], [-85.200 mm, 200.000 mm], [85.200 mm, 28.500 mm], [85.200 mm, 66.000 mm], [85.200 mm, 116.000 mm], [85.200 mm, 200.000 mm], [0.000 mm, 238.000 mm]]) }
   post_holes = cut(post_hole_plan, depth: 11 mm)
   // Blocks hold the Nano up so that its pins hang free, with its USB socket at the front.
   sketch nano_plan on xy { blocks = rect(20 mm, 2.6 mm, center: [3 mm, 3.4 mm]) + rect(20 mm, 3 mm, center: [3 mm, 47.4 mm]) }

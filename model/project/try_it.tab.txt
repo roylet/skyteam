@@ -8,40 +8,39 @@
  "design": {
   "fixed": true,
   "standIns": {
-   "panel.trim": [],
-   "alarm.marks": []
+   "panel.trim": []
   }
  },
  "joints": {
   "gear_1": {
-   "friction": "0.5 N"
+   "friction": "0.02 N·m"
   },
   "gear_3": {
-   "friction": "0.5 N"
+   "friction": "0.02 N·m"
   },
   "gear_5": {
-   "friction": "0.5 N"
+   "friction": "0.02 N·m"
   },
   "flap_1": {
-   "friction": "0.5 N"
+   "friction": "0.02 N·m"
   },
   "flap_2": {
-   "friction": "0.5 N"
+   "friction": "0.02 N·m"
   },
   "flap_3": {
-   "friction": "0.5 N"
+   "friction": "0.02 N·m"
   },
   "flap_4": {
-   "friction": "0.5 N"
+   "friction": "0.02 N·m"
   },
   "brake_2": {
-   "friction": "0.5 N"
+   "friction": "0.02 N·m"
   },
   "brake_4": {
-   "friction": "0.5 N"
+   "friction": "0.02 N·m"
   },
   "brake_6": {
-   "friction": "0.5 N"
+   "friction": "0.02 N·m"
   },
   "power_left": {
    "friction": "0.02 N·m"
@@ -56,12 +55,6 @@
    "friction": "0.5 N"
   },
   "altitude": {
-   "friction": "0.5 N"
-  },
-  "tokens_left": {
-   "friction": "0.5 N"
-  },
-  "tokens_right": {
    "friction": "0.5 N"
   }
  },
@@ -106,16 +99,16 @@
   },
   "loop": {
    "pw": "(power_left < -45 deg) * (power_right < -45 deg)",
-   "on_gear_1": "gear_1 > 0 mm",
-   "on_gear_3": "gear_3 > 0 mm",
-   "on_gear_5": "gear_5 > 0 mm",
-   "on_flap_1": "flap_1 > 0 mm",
-   "on_flap_2": "flap_2 > 0 mm",
-   "on_flap_3": "flap_3 > 0 mm",
-   "on_flap_4": "flap_4 > 0 mm",
-   "on_brake_2": "brake_2 > 0 mm",
-   "on_brake_4": "brake_4 > 0 mm",
-   "on_brake_6": "brake_6 > 0 mm",
+   "on_gear_1": "gear_1 > 0 deg",
+   "on_gear_3": "gear_3 > 0 deg",
+   "on_gear_5": "gear_5 > 0 deg",
+   "on_flap_1": "flap_1 > 0 deg",
+   "on_flap_2": "flap_2 > 0 deg",
+   "on_flap_3": "flap_3 > 0 deg",
+   "on_flap_4": "flap_4 > 0 deg",
+   "on_brake_2": "brake_2 > 0 deg",
+   "on_brake_4": "brake_4 > 0 deg",
+   "on_brake_6": "brake_6 > 0 deg",
    "blink": "mod(time / 0.8 s, 1) < 0.5",
    "g": "on_gear_1 + on_gear_3 + on_gear_5",
    "ok_flap_1": "on_flap_1",
@@ -317,7 +310,7 @@
    "at": [
     "-50 mm",
     "141.00 mm",
-    "21.2 mm"
+    "22.6 mm"
    ],
    "mass": "5 g",
    "shapes": [
@@ -341,7 +334,7 @@
    "at": [
     "50 mm",
     "141.00 mm",
-    "21.2 mm"
+    "22.6 mm"
    ],
    "mass": "5 g",
    "shapes": [
@@ -365,7 +358,7 @@
    "at": [
     "-24.5 mm",
     "14.00 mm",
-    "21.2 mm"
+    "22.6 mm"
    ],
    "mass": "5 g",
    "shapes": [
@@ -389,7 +382,7 @@
    "at": [
     "24.5 mm",
     "14.00 mm",
-    "21.2 mm"
+    "22.6 mm"
    ],
    "mass": "5 g",
    "shapes": [
@@ -413,7 +406,7 @@
    "at": [
     "-60 mm",
     "183.00 mm",
-    "21.2 mm"
+    "22.6 mm"
    ],
    "mass": "5 g",
    "shapes": [
@@ -437,31 +430,7 @@
    "at": [
     "60 mm",
     "183.00 mm",
-    "21.2 mm"
-   ],
-   "mass": "5 g",
-   "shapes": [
-    {
-     "box": [
-      "16 mm",
-      "16 mm",
-      "16 mm"
-     ],
-     "at": [
-      0,
-      0,
-      "8 mm"
-     ],
-     "round": "2.4 mm",
-     "color": "#e58a1f"
-    }
-   ]
-  },
-  "alarm_die": {
-   "at": [
-    "-107 mm",
-    "67.30 mm",
-    "3.4 mm"
+    "22.6 mm"
    ],
    "mass": "5 g",
    "shapes": [
@@ -488,11 +457,11 @@
    "50 deg"
   ],
   "at": [
-   "30 mm",
-   "130 mm",
+   "60 mm",
+   "150 mm",
    "20 mm"
   ],
-  "span": "490 mm"
+  "span": "520 mm"
  },
  "scenes": [
   {
@@ -540,7 +509,7 @@
      "t": "4.2 s",
      "for": "0.5 s",
      "drive": "gear_1",
-     "to": "2 mm",
+     "to": "18 deg",
      "hand": false,
      "button": "Lower gear 1/2"
     },
@@ -548,7 +517,7 @@
      "t": "5.2 s",
      "for": "0.5 s",
      "drive": "gear_3",
-     "to": "2 mm",
+     "to": "18 deg",
      "hand": false,
      "button": "Lower gear 3/4"
     },
@@ -556,7 +525,7 @@
      "t": "6.2 s",
      "for": "0.5 s",
      "drive": "gear_5",
-     "to": "2 mm",
+     "to": "18 deg",
      "hand": false,
      "button": "Lower gear 5/6"
     },
@@ -564,7 +533,7 @@
      "t": "7.2 s",
      "for": "0.5 s",
      "drive": "flap_1",
-     "to": "2 mm",
+     "to": "18 deg",
      "hand": false,
      "button": "Set first flaps"
     },
@@ -572,7 +541,7 @@
      "t": "8.2 s",
      "for": "0.5 s",
      "drive": "flap_2",
-     "to": "2 mm",
+     "to": "18 deg",
      "hand": false,
      "button": "Set second flaps"
     },
@@ -580,7 +549,7 @@
      "t": "9.2 s",
      "for": "0.5 s",
      "drive": "brake_2",
-     "to": "2 mm",
+     "to": "18 deg",
      "hand": false,
      "button": "Set brake 2"
     },
@@ -588,7 +557,7 @@
      "t": "10.2 s",
      "for": "0.5 s",
      "drive": "brake_4",
-     "to": "2 mm",
+     "to": "18 deg",
      "hand": false,
      "button": "Set brake 4"
     },
@@ -631,7 +600,7 @@
      "t": "1.5 s",
      "for": "0.5 s",
      "drive": "flap_3",
-     "to": "2 mm",
+     "to": "18 deg",
      "hand": false,
      "button": "Skip to flap 3"
     },
@@ -639,7 +608,7 @@
      "t": "3.5 s",
      "for": "0.5 s",
      "drive": "flap_1",
-     "to": "2 mm",
+     "to": "18 deg",
      "hand": false,
      "button": "Set first flaps"
     },
@@ -647,26 +616,9 @@
      "t": "4.6 s",
      "for": "0.5 s",
      "drive": "flap_2",
-     "to": "2 mm",
+     "to": "18 deg",
      "hand": false,
      "button": "Set second flaps"
-    }
-   ]
-  },
-  {
-   "title": "Reset an alarm",
-   "duration": "4 s",
-   "expect": [
-    "alarm_die on alarm_tokens[2]"
-   ],
-   "steps": [
-    {
-     "t": "0.6 s",
-     "for": "1 s",
-     "drive": "tokens_left",
-     "to": "70 mm",
-     "hand": false,
-     "button": "Open a token drawer"
     }
    ]
   }

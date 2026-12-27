@@ -9,7 +9,7 @@ part "Your track strip" {
   param cell = 29 mm in 25..35 mm "Length of one space"
   param cells: count = 7 in 4..9 "Spaces"
   sketch plan on xy { outline = rect(width, cell * cells, center: [0, cell * cells / 2]) }
-  card = extrude(plan, 2 mm)
+  card = extrude(plan, 1.8 mm)
   sketch line_plan on card.top { lines = repeat(rect(width, 0.6 mm), at: plot(i, from: 1, to: cells - 1, count: cells - 1, at: [0, i * cell])) }
   lines = cut(line_plan, depth: 0.3 mm)
   frame way = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])

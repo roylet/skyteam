@@ -9,13 +9,12 @@ part "Deck" {
   param thick = 3 mm in 2.4..4 mm "Deck thickness"
   sketch plan on xy {
     panel = rect(176 mm, 207 mm, center: [0, 103.5 mm], corner: 5.0 mm) + rect(62 mm, 183 mm, center: [0, 151.5 mm], corner: 2 mm)
-    // rough: slots suit a slide switch with 19 mm screw spacing. Check the one bought.
-    knobs = repeat(rect(4.8 mm, 8.8 mm, corner: 0.6 mm), at: [[-78.200 mm, 74.333 mm], [-78.200 mm, 107.667 mm], [-78.200 mm, 141.000 mm], [78.200 mm, 41.000 mm], [78.200 mm, 74.333 mm], [78.200 mm, 107.667 mm], [78.200 mm, 141.000 mm], [-10.500 mm, 57.667 mm], [-10.500 mm, 91.000 mm], [-10.500 mm, 124.333 mm]])
-    knob_screws = repeat(circle(d: 2.3 mm), at: [[-78.200 mm, 64.833 mm], [-78.200 mm, 83.833 mm], [-78.200 mm, 98.167 mm], [-78.200 mm, 117.167 mm], [-78.200 mm, 131.500 mm], [-78.200 mm, 150.500 mm], [78.200 mm, 31.500 mm], [78.200 mm, 50.500 mm], [78.200 mm, 64.833 mm], [78.200 mm, 83.833 mm], [78.200 mm, 98.167 mm], [78.200 mm, 117.167 mm], [78.200 mm, 131.500 mm], [78.200 mm, 150.500 mm], [-10.500 mm, 48.167 mm], [-10.500 mm, 67.167 mm], [-10.500 mm, 81.500 mm], [-10.500 mm, 100.500 mm], [-10.500 mm, 114.833 mm], [-10.500 mm, 133.833 mm]])
+    // rough: a 1/4 inch toggle bush. Check the one bought.
+    toggles = repeat(circle(d: 6.5 mm), at: [[-78.200 mm, 74.333 mm], [-78.200 mm, 107.667 mm], [-78.200 mm, 141.000 mm], [78.200 mm, 41.000 mm], [78.200 mm, 74.333 mm], [78.200 mm, 107.667 mm], [78.200 mm, 141.000 mm], [-78.200 mm, 57.667 mm], [-78.200 mm, 91.000 mm], [-78.200 mm, 124.333 mm]])
     lamps = repeat(circle(d: 5.2 mm), at: [[-68.500 mm, 57.667 mm], [-68.500 mm, 74.333 mm], [-68.500 mm, 91.000 mm], [-68.500 mm, 107.667 mm], [-68.500 mm, 124.333 mm], [-68.500 mm, 141.000 mm], [68.500 mm, 41.000 mm], [68.500 mm, 74.333 mm], [68.500 mm, 107.667 mm], [68.500 mm, 141.000 mm], [0.000 mm, 107.667 mm], [0.000 mm, 74.333 mm], [0.000 mm, 41.000 mm], [-36.466 mm, 192.266 mm], [-36.289 mm, 178.782 mm], [-31.292 mm, 166.256 mm], [-22.138 mm, 156.354 mm], [-10.043 mm, 150.389 mm], [3.386 mm, 149.155 mm], [16.365 mm, 152.816 mm], [27.170 mm, 160.884 mm], [34.366 mm, 172.289 mm], [36.997 mm, 185.516 mm], [34.713 mm, 198.806 mm]])
-    screws = repeat(circle(d: 3.4 mm), at: [[-85.000 mm, 28.500 mm], [-85.000 mm, 57.700 mm], [-85.000 mm, 124.300 mm], [-85.000 mm, 200.000 mm], [85.000 mm, 28.500 mm], [85.000 mm, 57.700 mm], [85.000 mm, 124.300 mm], [85.000 mm, 200.000 mm], [0.000 mm, 238.000 mm], [-68.500 mm, 45.400 mm], [-68.500 mm, 153.300 mm], [68.500 mm, 28.700 mm], [68.500 mm, 153.300 mm], [0.000 mm, 28.700 mm], [0.000 mm, 122.500 mm], [0.000 mm, 136.500 mm], [-44.000 mm, 164.000 mm], [44.000 mm, 164.000 mm]])
+    screws = repeat(circle(d: 3.4 mm), at: [[-85.200 mm, 28.500 mm], [-85.200 mm, 66.000 mm], [-85.200 mm, 116.000 mm], [-85.200 mm, 200.000 mm], [85.200 mm, 28.500 mm], [85.200 mm, 66.000 mm], [85.200 mm, 116.000 mm], [85.200 mm, 200.000 mm], [0.000 mm, 238.000 mm], [-68.500 mm, 45.400 mm], [-68.500 mm, 153.300 mm], [68.500 mm, 28.700 mm], [68.500 mm, 153.300 mm], [0.000 mm, 28.700 mm], [0.000 mm, 122.500 mm], [0.000 mm, 136.500 mm], [-44.000 mm, 164.000 mm], [44.000 mm, 164.000 mm]])
     pivot = circle(d: 3.4 mm, center: [0, 186 mm])
-    outline = panel - knobs - knob_screws - lamps - screws - pivot
+    outline = panel - toggles - lamps - screws - pivot
   }
   deck = extrude(plan, thick)
   // Shallow seats locate the coloured tiles and the horizon.

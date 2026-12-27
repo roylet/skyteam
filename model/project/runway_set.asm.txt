@@ -1,0 +1,7 @@
+partdown 3
+assembly "Runway cover" {
+  use plate = part("runway.part")
+  use marks = part("runway_marks.part")
+  frame top = place(origin: [0, 0, 1.7999999999999998 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint on_top = fixed(top, marks.base, same_way: true)
+}

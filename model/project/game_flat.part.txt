@@ -1,12 +1,12 @@
 partdown 3
-part "Boards, booklets and screens" {
+part "Module boards and booklets" {
   material "Greyboard" (density: 700 kg/m3)
   color "#8d7b5c"
   bought
   designation "From your copy of the game"
-  // rough: a stand-in for your flat game parts. It isn't printed.
-  param thick = 17 mm in 2..24 mm "Stack height"
-  sketch plan on xy { outline = rect(174 mm, 244 mm) }
+  // rough: a stand-in for the module boards, rulebooks and Flight Log. It isn't printed.
+  param thick = 6 mm in 2..12 mm "Stack height"
+  sketch plan on xy { outline = rect(98 mm, 232 mm) }
   stack = extrude(plan, thick)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

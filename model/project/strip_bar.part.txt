@@ -9,7 +9,7 @@ part "Strip bar" {
   param strip_t = 3.5 mm in 2.5..5 mm "LED strip thickness"
   param low = 54 mm "Screw below the middle"
   param high = 54 mm "Screw above the middle"
-  sketch bar_plan on xy { outline = rect(11.6 mm, low + high + 8 mm, center: [0, (high - low) / 2], corner: 2 mm) }
+  sketch bar_plan on xy { outline = rect(11.2 mm, low + high + 8 mm, center: [0, (high - low) / 2], corner: 2 mm) }
   bar = extrude(bar_plan, 2 mm)
   // Spacers keep the strip from being crushed against the deck.
   sketch spacer_plan on xy { spacers = repeat(circle(d: 6.6 mm), at: [[0, -low], [0, high]]) }

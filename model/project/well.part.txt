@@ -1,0 +1,17 @@
+partdown 3
+part "Storage well" {
+  material "PLA"
+  color "#7f9c8a"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // Holds the strips in two columns, with the module boards and booklets on top.
+  param depth = 28 mm in 16..34 mm "Well depth"
+  sketch plan on xy { outline = rect(106.8 mm, 243 mm, center: [0, 121.5 mm]) }
+  body = extrude(plan, depth + 1.4 mm)
+  sketch room_plan on xy(depth + 1.4 mm) { room = rect(104.4 mm, 240.6 mm, center: [0, 121.5 mm]) }
+  room = cut(room_plan, depth: depth)
+  // Thumb notches at both ends.
+  sketch notch_plan on xy(depth + 1.4 mm) { notches = repeat(rect(30 mm, 8 mm, corner: 3 mm), at: [[0, 0], [0, 243 mm]]) }
+  notches = cut(notch_plan, depth: 14 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
