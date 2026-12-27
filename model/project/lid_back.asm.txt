@@ -1,7 +1,0 @@
-partdown 3
-assembly "Lid back" {
-  use lid = part("lid.part", half: 1)
-  use lid_marks = part("lid_marks.part", half: 1)
-  frame top = place(origin: [0, 0, 0 mm], z: [0, 0, 1], x: [1, 0, 0])
-  joint on_top = fixed(top, lid_marks.base, same_way: true)
-}

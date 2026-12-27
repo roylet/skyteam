@@ -2,7 +2,9 @@ partdown 3
 part "Switch key" {
   material "1018 steel"
   color "#d9dce0"
-  bought\n  designation ""\n  // The origin is on the barrel's face.
+  bought
+  designation ""
+  // The origin is on the barrel's face.
   sketch bow_plan on xz { bow = slot(from: [0, 13 mm], to: [0, 15 mm], width: 13 mm) + rect(5 mm, 9 mm, center: [0, 4.5 mm]) - circle(d: 3.4 mm, center: [0, 17 mm]) }
   bow = extrude(bow_plan, 2 mm, both: true)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

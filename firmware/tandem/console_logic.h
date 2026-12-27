@@ -4,18 +4,18 @@
 
 enum Colour : uint8_t { OFF, BLUE, GOLD, RED, GREEN, AMBER };
 
-const uint8_t LED_COUNT = 30;
+const uint8_t LED_COUNT = 29;
 
 // One chain, all cut from the 60 LED/m roll:
-//   0-6   left strip,  front to back  (rows 2-8)
-//   7-17  speed arc, 11 single LEDs, left to right under the horizon
-//   18-24 right strip, back to front  (rows 8-2)
-//   25-29 brake strip, front to back  (rows 3-7)
-inline uint8_t leftLed(uint8_t row) { return row - 2; }
+//   0-5   left strip,  front to back  (rows 1-6)
+//   6-16  speed arc, 11 single LEDs, left to right under the horizon
+//   17-23 right strip, back to front  (rows 6-0)
+//   24-28 brake strip, front to back  (rows 0-4)
+inline uint8_t leftLed(uint8_t row) { return row - 1; }
 // Arc step 0 sits between the numbers 2 and 3, and step 10 is past the 12.
-inline uint8_t arcLed(uint8_t step) { return 7 + step; }
-inline uint8_t rightLed(uint8_t row) { return 18 + (8 - row); }
-inline uint8_t brakeLed(uint8_t row) { return 25 + (row - 3); }
+inline uint8_t arcLed(uint8_t step) { return 6 + step; }
+inline uint8_t rightLed(uint8_t row) { return 17 + (6 - row); }
+inline uint8_t brakeLed(uint8_t row) { return 24 + row; }
 
 // Index 0 is the first switch to be used: 1/2 for gear and flaps, 2 for brakes.
 struct Switches {
@@ -24,9 +24,10 @@ struct Switches {
   bool brake[3];
 };
 
-const uint8_t GEAR_ROW[3] = {8, 6, 4};
-const uint8_t FLAP_ROW[4] = {8, 6, 4, 2};
-const uint8_t BRAKE_ROW[3] = {7, 5, 3};
+const uint8_t GEAR_ROW[3] = {6, 4, 2};
+const uint8_t FLAP_ROW[4] = {6, 4, 2, 0};
+const uint8_t BRAKE_ROW[3] = {5, 3, 1};
+const uint8_t SCALE_ROW[3] = {4, 2, 0};
 
 // How many switches are on, counting from the first with no gap.
 inline uint8_t inOrder(const bool *on, uint8_t count) {
@@ -60,5 +61,5 @@ inline void render(const Switches &s, bool blink, Colour leds[LED_COUNT]) {
   leds[arcLed(6 + flap)] = GOLD;  // starts between 8 and 9
 
   // Brake scale: between 2 and 3, between 4 and 5, then past 6.
-  if (brake) leds[brakeLed(BRAKE_ROW[brake - 1])] = RED;
+  if (brake) leds[brakeLed(SCALE_ROW[brake - 1])] = RED;
 }

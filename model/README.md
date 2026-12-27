@@ -2,7 +2,7 @@
 
 `project/` is a copy of the model in the 3D Builds artifact on claude.ai. To restore it, give these files to Claude and ask for a 3D Builds artifact made from them.
 
-- `main.asm.txt` is the whole console. Set `packed` to 1 to see it closed as a box.
+- `main.asm.txt` is the whole console. Set `packed` to 1 to see it packed in the original box.
 - `*.part.txt` and the other `*.asm.txt` files are written by `generate.py`. Change the script, not these files, or the next run will overwrite your edits.
 - `try_it.tab.txt` (the interactive scenes) and `design.json` are edited by hand.
 

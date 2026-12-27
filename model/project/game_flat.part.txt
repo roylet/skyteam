@@ -5,10 +5,8 @@ part "Boards, booklets and screens" {
   bought
   designation "From your copy of the game"
   // rough: a stand-in for your flat game parts. It isn't printed.
-  param width = 178 mm in 120..180 mm "Width"
-  param length = 250 mm in 150..268 mm "Length"
-  param thick = 11 mm in 2..18 mm "Stack height"
-  sketch plan on xy { outline = rect(width, length) }
+  param thick = 21 mm in 2..24 mm "Stack height"
+  sketch plan on xy { outline = rect(174 mm, 244 mm) }
   stack = extrude(plan, thick)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

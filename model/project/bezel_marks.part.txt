@@ -4,7 +4,7 @@ part "Bezel marks" {
   color "#f7f6f0"
   made by print(walls: 3, infill: 30, multicolor: true, piece: "bezel")
   or made by print(process: "SLS"), material "PA12"
-  sketch plan on xy(10.6 mm) {
+  sketch plan on xy(3.2 mm) {
     n2 = text("2", height: 4.2 mm, font: bold, at: [-39.03 mm, 12.30 mm], align: center)
     n3 = text("3", height: 4.2 mm, font: bold, at: [-41.60 mm, -2.64 mm], align: center)
     n4 = text("4", height: 4.2 mm, font: bold, at: [-38.64 mm, -17.52 mm], align: center)

@@ -5,10 +5,11 @@ part "Lamp lens" {
   made by print(walls: 3, infill: 20)
   or made by print(process: "SLS"), material "PA12"
   // Print in clear or natural filament. The flange sits under the deck.
+  param tall = 2.8 mm in 2..7 mm "Height above the flange"
   sketch flange_plan on xy { outline = circle(d: 7.2 mm) }
   flange = extrude(flange_plan, 0.9 mm)
   sketch lens_plan on flange.top { outline = circle(d: 4.9 mm) }
-  lens = extrude(lens_plan, 2.8 mm)
+  lens = extrude(lens_plan, tall)
   crown = fillet(edges(lens.end), 0.7 mm)
   frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

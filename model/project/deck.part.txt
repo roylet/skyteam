@@ -4,38 +4,25 @@ part "Deck" {
   color "#7f9c8a"
   made by print(walls: 3, infill: 25, multicolor: true, piece: "panel")
   or made by print(process: "SLS"), material "PA12"
-  param half: count = 0 in 0..1 "0 = front half, 1 = back half"
-  param pitch = 16.667 mm in 16..17.5 mm "LED strip pitch"
-  param row0 = 21 mm in 20..22 mm "First LED from front edge"
-  param die = 16 mm in 14..17 mm "Dice size"
+  param die = 16 mm in 14..16.5 mm "Dice size"
   let pocket_w = die + 3 mm
   param thick = 3 mm in 2.4..4 mm "Deck thickness"
-  param toggle_d = 6.5 mm in 5..7 mm "Toggle bush hole"
-  param power_d = 12.2 mm in 6..20 mm "Power switch hole"
-  param lane = 52 mm in 45..54 mm "Track strip width"
-  // The seam zigzags between the pads, so no pad or lamp is cut in two.
   sketch plan on xy {
-    front_side = polygon([[-120 mm, 137.7 mm], [-86.5 mm, 137.7 mm], [-86.5 mm, 146 mm], [-71.5 mm, 146 mm], [-71.5 mm, 140.6 mm], [-44 mm, 140.6 mm], [-44 mm, 154.3 mm], [-7.7 mm, 154.3 mm], [-7.7 mm, 141.9 mm], [7.7 mm, 141.9 mm], [7.7 mm, 154.3 mm], [44 mm, 154.3 mm], [44 mm, 140.6 mm], [71.5 mm, 140.6 mm], [71.5 mm, 146 mm], [86.5 mm, 146 mm], [86.5 mm, 137.7 mm], [120 mm, 137.7 mm], [120 mm, -20 mm], [-120 mm, -20 mm]])
-    back_side = polygon([[-120 mm, 137.7 mm], [-86.5 mm, 137.7 mm], [-86.5 mm, 146 mm], [-71.5 mm, 146 mm], [-71.5 mm, 140.6 mm], [-44 mm, 140.6 mm], [-44 mm, 154.3 mm], [-7.7 mm, 154.3 mm], [-7.7 mm, 141.9 mm], [7.7 mm, 141.9 mm], [7.7 mm, 154.3 mm], [44 mm, 154.3 mm], [44 mm, 140.6 mm], [71.5 mm, 140.6 mm], [71.5 mm, 146 mm], [86.5 mm, 146 mm], [86.5 mm, 137.7 mm], [120 mm, 137.7 mm], [120 mm, 310 mm], [-120 mm, 310 mm]])
-    panel = rect(199 mm, 290 mm, center: [0, 145 mm], corner: 8 mm)
-    // rough: toggle bush is taken as 1/4 inch; check it against the switch bought.
-    toggles = repeat(circle(d: toggle_d), at: [[-91.5 mm, (row0 + 4 * pitch)], [-91.5 mm, (row0 + 6 * pitch)], [-91.5 mm, (row0 + 8 * pitch)], [91.5 mm, (row0 + 2 * pitch)], [91.5 mm, (row0 + 4 * pitch)], [91.5 mm, (row0 + 6 * pitch)], [91.5 mm, (row0 + 8 * pitch)], [-12.5 mm, (row0 + 3 * pitch)], [-12.5 mm, (row0 + 5 * pitch)], [-12.5 mm, (row0 + 7 * pitch)]])
-    lamps = repeat(circle(d: 5.2 mm), at: [[-79.5 mm, (row0 + 3 * pitch)], [-79.5 mm, (row0 + 4 * pitch)], [-79.5 mm, (row0 + 5 * pitch)], [-79.5 mm, (row0 + 6 * pitch)], [-79.5 mm, (row0 + 7 * pitch)], [-79.5 mm, (row0 + 8 * pitch)], [79.5 mm, (row0 + 2 * pitch)], [79.5 mm, (row0 + 4 * pitch)], [79.5 mm, (row0 + 6 * pitch)], [79.5 mm, (row0 + 8 * pitch)], [0 mm, (row0 + 7 * pitch)], [0 mm, (row0 + 5 * pitch)], [0 mm, (row0 + 3 * pitch)]])
-    screws = repeat(circle(d: 3.4 mm), at: [[-94.5 mm, 6 mm], [-94.5 mm, 132.5 mm], [-94.5 mm, 143 mm], [-94.5 mm, 284 mm], [94.5 mm, 6 mm], [94.5 mm, 132.5 mm], [94.5 mm, 143 mm], [94.5 mm, 284 mm], [0 mm, 284 mm], [-79.5 mm, (row0 + 1 * pitch)], [-79.5 mm, (row0 + 9 * pitch)], [79.5 mm, (row0 + 1 * pitch)], [79.5 mm, (row0 + 9 * pitch)], [11.2 mm, (row0 + -0.5 * pitch)], [11.2 mm, (row0 + 5 * pitch)], [11.2 mm, (row0 + 7 * pitch)], [11.2 mm, (row0 + 9 * pitch)]])
-    pivot = circle(d: 3.4 mm, center: [0, 225.1 mm]) + repeat(circle(d: 7 mm), at: [[-12 mm, 232 mm], [12 mm, 232 mm]]) + repeat(circle(d: 2.7 mm), at: [[-14.000 mm, 178.100 mm], [14.000 mm, 178.100 mm], [-14.000 mm, 259.100 mm], [14.000 mm, 259.100 mm]])
-    // Open windows show the current space of each track strip, planes and all.
-    windows = repeat(rect(lane - 4 mm, 60 mm, corner: 2 mm), at: [[-44.5 mm, 282 mm], [44.5 mm, 282 mm]])
-    power = repeat(circle(d: power_d), at: [[-85.5 mm, 222 mm], [85.5 mm, 222 mm]])
-    body = panel - toggles - lamps - screws - pivot - windows - power
-    outline = ((body) & move(front_side, by: [half * 1000 mm, 0])) + ((body) & move(back_side, by: [(1 - half) * 1000 mm, 0]))
+    panel = rect(176 mm, 207 mm, center: [0, 103.5 mm], corner: 5.0 mm) + rect(62 mm, 183 mm, center: [0, 151.5 mm], corner: 2 mm)
+    // rough: slots suit a slide switch with 19 mm screw spacing. Check the one bought.
+    knobs = repeat(rect(4.8 mm, 8.8 mm, corner: 0.6 mm), at: [[-78.200 mm, 74.333 mm], [-78.200 mm, 107.667 mm], [-78.200 mm, 141.000 mm], [78.200 mm, 41.000 mm], [78.200 mm, 74.333 mm], [78.200 mm, 107.667 mm], [78.200 mm, 141.000 mm], [-10.500 mm, 57.667 mm], [-10.500 mm, 91.000 mm], [-10.500 mm, 124.333 mm]])
+    knob_screws = repeat(circle(d: 2.3 mm), at: [[-78.200 mm, 64.833 mm], [-78.200 mm, 83.833 mm], [-78.200 mm, 98.167 mm], [-78.200 mm, 117.167 mm], [-78.200 mm, 131.500 mm], [-78.200 mm, 150.500 mm], [78.200 mm, 31.500 mm], [78.200 mm, 50.500 mm], [78.200 mm, 64.833 mm], [78.200 mm, 83.833 mm], [78.200 mm, 98.167 mm], [78.200 mm, 117.167 mm], [78.200 mm, 131.500 mm], [78.200 mm, 150.500 mm], [-10.500 mm, 48.167 mm], [-10.500 mm, 67.167 mm], [-10.500 mm, 81.500 mm], [-10.500 mm, 100.500 mm], [-10.500 mm, 114.833 mm], [-10.500 mm, 133.833 mm]])
+    lamps = repeat(circle(d: 5.2 mm), at: [[-68.500 mm, 57.667 mm], [-68.500 mm, 74.333 mm], [-68.500 mm, 91.000 mm], [-68.500 mm, 107.667 mm], [-68.500 mm, 124.333 mm], [-68.500 mm, 141.000 mm], [68.500 mm, 41.000 mm], [68.500 mm, 74.333 mm], [68.500 mm, 107.667 mm], [68.500 mm, 141.000 mm], [0.000 mm, 107.667 mm], [0.000 mm, 74.333 mm], [0.000 mm, 41.000 mm], [-36.466 mm, 192.266 mm], [-36.289 mm, 178.782 mm], [-31.292 mm, 166.256 mm], [-22.138 mm, 156.354 mm], [-10.043 mm, 150.389 mm], [3.386 mm, 149.155 mm], [16.365 mm, 152.816 mm], [27.170 mm, 160.884 mm], [34.366 mm, 172.289 mm], [36.997 mm, 185.516 mm], [34.713 mm, 198.806 mm]])
+    screws = repeat(circle(d: 3.4 mm), at: [[-85.000 mm, 28.500 mm], [-85.000 mm, 57.700 mm], [-85.000 mm, 124.300 mm], [-85.000 mm, 200.000 mm], [85.000 mm, 28.500 mm], [85.000 mm, 57.700 mm], [85.000 mm, 124.300 mm], [85.000 mm, 200.000 mm], [0.000 mm, 238.000 mm], [-68.500 mm, 45.400 mm], [-68.500 mm, 153.300 mm], [68.500 mm, 28.700 mm], [68.500 mm, 153.300 mm], [0.000 mm, 28.700 mm], [0.000 mm, 122.500 mm], [0.000 mm, 136.500 mm], [-44.000 mm, 164.000 mm], [44.000 mm, 164.000 mm]])
+    pivot = circle(d: 3.4 mm, center: [0, 186 mm])
+    outline = panel - knobs - knob_screws - lamps - screws - pivot
   }
   deck = extrude(plan, thick)
-  // Shallow seats locate the coloured tiles.
-  sketch seat_plan on xy(thick) { seats = repeat(rect(pocket_w, pocket_w, corner: 1.5 mm), at: [[-58 mm, (row0 + 4 * pitch)], [-58 mm, (row0 + 6 * pitch)], [-58 mm, (row0 + 8 * pitch)], [58 mm, (row0 + 2 * pitch)], [58 mm, (row0 + 4 * pitch)], [58 mm, (row0 + 6 * pitch)], [58 mm, (row0 + 8 * pitch)], [-30 mm, (row0 + 3 * pitch)], [-30 mm, (row0 + 5 * pitch)], [-30 mm, (row0 + 7 * pitch)], [30 mm, (row0 + 3 * pitch)], [30 mm, (row0 + 5 * pitch)], [30 mm, (row0 + 7 * pitch)], [-58 mm, (row0 + 2 * pitch)], [58 mm, (row0 + 0 * pitch)], [30 mm, (row0 + 0 * pitch)], [-30 mm, (row0 + 9 * pitch)], [30 mm, (row0 + 9 * pitch)], [-66 mm, 222 mm], [66 mm, 222 mm]]) }
+  // Shallow seats locate the coloured tiles and the horizon.
+  sketch seat_plan on xy(thick) { seats = repeat(rect(pocket_w, pocket_w, corner: 1.5 mm), at: [[-50.000 mm, 74.333 mm], [-50.000 mm, 107.667 mm], [-50.000 mm, 141.000 mm], [50.000 mm, 41.000 mm], [50.000 mm, 74.333 mm], [50.000 mm, 107.667 mm], [50.000 mm, 141.000 mm], [-24.500 mm, 57.667 mm], [-24.500 mm, 91.000 mm], [-24.500 mm, 124.333 mm], [24.500 mm, 57.667 mm], [24.500 mm, 91.000 mm], [24.500 mm, 124.333 mm], [-60.000 mm, 183.000 mm], [60.000 mm, 183.000 mm], [-50.000 mm, 14.000 mm], [-24.500 mm, 14.000 mm], [24.500 mm, 14.000 mm], [50.000 mm, 14.000 mm], [75.000 mm, 14.000 mm]]) + circle(r: 31.3 mm, center: [0, 186 mm]) }
   seats = cut(seat_plan, depth: 1.2 mm)
   // Lens flanges sit in these from below.
-  sketch flange_plan on xy(1 mm) { flanges = repeat(circle(d: 7.6 mm), at: [[-79.5 mm, (row0 + 3 * pitch)], [-79.5 mm, (row0 + 4 * pitch)], [-79.5 mm, (row0 + 5 * pitch)], [-79.5 mm, (row0 + 6 * pitch)], [-79.5 mm, (row0 + 7 * pitch)], [-79.5 mm, (row0 + 8 * pitch)], [79.5 mm, (row0 + 2 * pitch)], [79.5 mm, (row0 + 4 * pitch)], [79.5 mm, (row0 + 6 * pitch)], [79.5 mm, (row0 + 8 * pitch)], [0 mm, (row0 + 7 * pitch)], [0 mm, (row0 + 5 * pitch)], [0 mm, (row0 + 3 * pitch)]]) }
+  sketch flange_plan on xy(1 mm) { flanges = repeat(circle(d: 7.6 mm), at: [[-68.500 mm, 57.667 mm], [-68.500 mm, 74.333 mm], [-68.500 mm, 91.000 mm], [-68.500 mm, 107.667 mm], [-68.500 mm, 124.333 mm], [-68.500 mm, 141.000 mm], [68.500 mm, 41.000 mm], [68.500 mm, 74.333 mm], [68.500 mm, 107.667 mm], [68.500 mm, 141.000 mm], [0.000 mm, 107.667 mm], [0.000 mm, 74.333 mm], [0.000 mm, 41.000 mm], [-36.466 mm, 192.266 mm], [-36.289 mm, 178.782 mm], [-31.292 mm, 166.256 mm], [-22.138 mm, 156.354 mm], [-10.043 mm, 150.389 mm], [3.386 mm, 149.155 mm], [16.365 mm, 152.816 mm], [27.170 mm, 160.884 mm], [34.366 mm, 172.289 mm], [36.997 mm, 185.516 mm], [34.713 mm, 198.806 mm]]) }
   flange_seats = cut(flange_plan, depth: 1 mm)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
 }

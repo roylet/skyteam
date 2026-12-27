@@ -5,7 +5,7 @@ part "Your track strip" {
   bought
   designation "From your copy of the game"
   // rough: a plain stand-in for the strips from your own game. It isn't printed.
-  param width = 51 mm in 40..54 mm "Width"
+  param width = 51 mm in 40..52 mm "Width"
   param cell = 29 mm in 25..35 mm "Length of one space"
   param cells: count = 7 in 4..9 "Spaces"
   sketch plan on xy { outline = rect(width, cell * cells, center: [0, cell * cells / 2]) }

@@ -1,17 +1,17 @@
 # Tandem
 
 An original two-seat dice console: 3D-printed, lit by an addressable LED strip, and wired by hand with no PCB.
-It closes into a box that is meant to hold the whole game: the runway is the storage base, the console stacks on it, and a lid covers the switches.
+It is one flat console, about 24 mm thick, meant to store inside the original game box with the rest of the game.
 
-![Horizon and speed arc](docs/horizon.png)
+![Layout, packed with the dice](docs/layout.png)
 
-![Closed box](docs/closed-box.png)
+![Packed in the box, lid off](docs/packed.png)
 
 It has the spaces a two-player landing dice game needs, in its own layout and style.
 
 - `docs/SHOPPING.md`: what to buy
 - `docs/BUILD.md`: printing, wiring, assembly
-- `print/`: 3MF plates, laid out for a 256 mm bed (largest part 206 x 154 mm)
+- `print/`: 3MF plates, laid out for a 256 mm bed (largest part 243 x 176 mm)
 - `model/project/`: the editable 3D model, as text files for the 3D Builds artifact
 - `model/generate.py`: writes the model's part and assembly files (`python3 model/generate.py model/project`)
 - `firmware/tandem/`: Arduino Nano sketch

@@ -1,7 +1,0 @@
-partdown 3
-assembly "Panel front" {
-  use deck = part("deck.part", half: 0)
-  use trim = part("trim.part", half: 0)
-  frame top = place(origin: [0, 0, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
-  joint on_top = fixed(top, trim.base, same_way: true)
-}

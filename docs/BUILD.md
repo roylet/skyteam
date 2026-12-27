@@ -2,29 +2,27 @@
 
 ## Measure first
 
-The model guesses these sizes. Check them against the real parts, then change the named setting in the model if they differ.
+The model guesses these sizes. **Measure your box first**, because everything has to fit inside it. If something differs, change the named setting in the model.
 
-| Measure | Model uses | Setting |
-|---|---|---|
-| Your dice | 16 mm | Dice size |
-| Width of the game's track strips | 52 mm slot | Track strip width |
-| Thickness of the track strips | 3.2 mm slot | Height of the track slot |
-| Length of one space on a strip | 29 mm (window is 38 mm deep) | window size in the deck |
-| Coffee tokens | up to 16.5 mm | Coffee token spot |
-| Reroll tokens | up to 21 mm | Reroll token spot |
-| Plane, intern and other tokens | bins 19.4 mm wide, 8.2 mm deep | token bin sizes |
-| Widest flat part (boards, screens, booklets) | up to 180 mm | Storage base: brackets |
-| Longest flat part | up to 268 mm | Storage base |
-| All flat parts and strips in one pile | up to 21 mm under the crossbar | Storage base: Height |
-| Tallest thing on the deck, keys out | 17 mm, dice in their spaces (lid leaves 18 mm) | Lid: Height |
-| Key switch | 12.2 mm hole, 29 mm deep (30 mm available) | Power switch hole |
-| Toggle switch thread | 6.5 mm hole | Toggle bush hole |
-| Toggle body and tags, below the panel | 14 mm | Case height under the deck |
-| LED spacing on the strip | 16.67 mm (60 per metre) | LED strip pitch |
-| LED strip thickness, with its sleeve | 3.5 mm | LED strip thickness |
-| 3 x AA holder | 58 x 48 x 15 mm | battery hatch and case opening |
+| Measure | Model needs or uses |
+|---|---|
+| Inside length of the box bottom | at least 246 mm |
+| Inside width of the box bottom | at least 177 mm |
+| Inside height with the lid on | 48.4 mm (52 mm outside, less two card layers) |
+| All flat parts in one pile | up to about 23 mm, less if your box is shallower |
+| Width of the game's track strips | up to 52 mm |
+| Thickness of the track strips | up to 2.4 mm |
+| Length of one space on a strip | 29 mm (36 mm shows) |
+| Your dice | 16 mm (setting: Dice size) |
+| Coffee tokens | up to 16.5 mm (setting: Coffee token spot) |
+| Reroll tokens | up to 21 mm (setting: Reroll token spot) |
+| Slide switch | screws 19 mm apart, body up to 7 x 23 mm, 10.6 mm deep with tags, knob 6.6 mm tall and 3.8 x 4 mm |
+| Key switch | 12.2 mm hole, face up to 15 mm wide and 2.4 mm thick, nut up to 15 mm |
+| 3 x AAA holder | up to 51 x 39 x 14.5 mm |
+| LED spacing on the strip | 16.67 mm (60 per metre) |
+| LED strip thickness, with its sleeve | 3.5 mm |
 
-Dice size, strip width and LED pitch each appear in several parts, so change them everywhere together.
+If the pile is a little too thick, the box still works: the lid just sits higher.
 
 ## Shopping list
 
@@ -32,18 +30,17 @@ See [SHOPPING.md](SHOPPING.md).
 
 ## Printing
 
-- PLA throughout, except the 21 lenses, which are clear PETG.
-- About 1.25 kg of PLA in total. The storage base, bins, lid, console case and crossbar need no supports.
-- The lid prints upside down with its two-colour top on the bed. For one colour, leave the lettering as a 0.6 mm recess.
-- Two-colour deck without a multicolour printer: print the front of `panel` in sage and change to cream at 3.0 mm height. The runway changes at 4.0 mm.
+- You need a printer with a 256 mm bed. The deck and case are single pieces 243 mm long.
+- About 270 g of PLA, plus 4 g of clear PETG for the 24 lenses. Nothing needs supports. The case bridges up to 50 mm, just above the two track lanes at the front.
+- Two-colour deck without a multicolour printer: print `panel` in sage and change to cream at 3.0 mm height.
 - Two-colour tiles: print the first 1.6 mm in cream, then change to the tile's colour. The engraved labels then show cream.
 - Horizon sky and ground: print the first 1.2 mm in blue or brown, then change to white for the lines.
-- Horizon bezel: print it face down. With no multicolour printer, print it all in black and fill the 0.6 mm recesses with white paint.
-- Print one tile, one lens and one toggle hole first, to test the fits.
+- Horizon bezel: with no multicolour printer, print it all in black and fill the 0.6 mm recesses with white paint.
+- Print one tile and one lens first, to test the fits.
 
 ## Wiring
 
-All switches share one ground wire. Each one connects its own pin to ground when on. Use a toggle's centre tag for the pin and one outer tag for ground. Use a multimeter to pick the outer tag that connects when the lever points away from you.
+All switches share one ground wire. Each one connects its own pin to ground when on. Use a slide switch's centre tag for the pin and an outer tag in the same row for ground. Use a multimeter to pick the outer tag that connects when the knob is pushed away from you. The second row of tags is spare.
 
 | Nano pin | Goes to |
 |---|---|
@@ -63,10 +60,10 @@ battery - -----------------------------------------------------> Nano GND and st
 
 Both players must switch on before anything lights. Fit the capacitor across the strip's 5V and GND, with its stripe to GND.
 
-LED strip: from one roll, cut two pieces of 7 LEDs, one piece of 5, and 11 single LEDs. Cut only at the marked copper pads. Follow the arrows on the strip:
+LED strip: from one roll, cut one piece of 6 LEDs, one of 7, one of 5, and 11 single LEDs. Cut only at the marked copper pads. Follow the arrows on the strip:
 
 ```
-D12 -> LEFT  (7),  arrows pointing away from the players
+D12 -> LEFT  (6),  arrows pointing away from the players
     -> ARC   (11 singles), left to right along the bottom of the horizon
     -> RIGHT (7),  arrows pointing toward the players
     -> BRAKE (5),  arrows pointing away from the players
@@ -76,25 +73,24 @@ Join the pieces with three wires each: 5V, data (DOUT to DIN), GND. Peel back an
 
 **The arc** is the fiddly part, because LED strip can't bend sideways. It adds 10 short joints of three wires each.
 
-1. Drop the bezel on the deck without the backplate and mark the lamp centres through its holes.
-2. Take the bezel off. Stick each single LED on its mark, with its long side pointing at the middle of the horizon.
+1. Hold the arc carrier under the deck with its three screws and mark the lamp centres through the holes.
+2. Take it off. Stick each single LED on its mark, with its long side pointing at the middle of the horizon.
 3. Point the first LED's arrow outward, the next inward, and so on. Each joint is then a short hop between neighbours, first at the outer edge, then at the inner edge.
-4. Keep the joints under 4 mm tall, and leave the gaps between LEDs clear for the bezel's ribs.
-5. Bring the wires up through the left hole in the deck and back down through the right one.
-6. Test all 11 before you screw the bezel on.
+4. Keep the joints lower than the LEDs, so the carrier still fits under the deck.
+5. Test all 11 before you screw the carrier on.
 
 ### Before you power it
 
 1. With no batteries in, check that + and - are not shorted.
-2. Fit the fuse close to the battery holder. Some buyers have reported this holder getting hot, so if yours warms up, take the cells out at once.
+2. Fit the fuse close to the battery holder. If the holder warms up, take the cells out at once.
 3. **Never connect USB while the key switches are on.** Both would feed the 5V line at the same time.
-4. Use alkaline or NiMH AA cells. Never fit lithium 14500 cells, which are the same size but about three times the voltage.
+4. Use alkaline or NiMH AAA cells. Never fit lithium 10440 cells, which are the same size but about three times the voltage.
 
 ## Firmware
 
 Install "Adafruit NeoPixel" from the Arduino Library Manager, open `firmware/tandem/tandem.ino`, choose Arduino Nano, and upload. If the upload fails, try the "Old Bootloader" processor option.
 
-At power-on a white dot runs through all 30 LEDs, including six behind the deck that have no window. A gap shows where a joint is bad.
+At power-on a white dot runs through all 29 LEDs, including five behind the deck that have no window. A gap shows where a joint is bad.
 
 | Lamp | Meaning |
 |---|---|
@@ -107,38 +103,33 @@ At power-on a white dot runs through all 30 LEDs, including six behind the deck 
 
 ## Assembly
 
-1. Glue the tiles into their seats. Push the lenses up from under the deck.
-2. Fit the 10 toggles and the two key switches.
-3. Bolt the two case halves together, and set both deck halves face down on a towel.
-4. Stick the LED strip to the three bars with the LEDs facing the deck. Screw the bars on. The brake strip goes on the middle of the long centre bar, which also ties the deck halves together.
-5. Solder the switches and strips, and test everything on the bench.
-6. Seat the Nano on its two blocks, with its USB socket at the front opening. Hold it with a little hot glue.
-7. Stick the battery holder to the hatch, pass its leads up, and screw the hatch on from below.
-8. Drop the four track guides onto the pegs in the case. Keep all wiring below them.
-9. Fit the horizon: glue the sky and ground onto the backplate, lines up. Set it over the arc wiring, lower the bezel over it, and drive the 4 bezel screws gently into the deck. Add the aircraft with the M3 x 20 screw, nut underneath. Tighten until it turns but stays where you leave it.
-10. Slide a track strip through each guide before you close the case. Then lower the deck and fit the 9 screws gently, since they cut their own thread.
-11. Bolt the two storage base halves together through the side brackets. Glue the tie plate into the step in the floor, across the joint.
-12. Bolt the two lid halves together. Run a little glue along the joint.
-13. Screw the 8 latch pins into the lid and base. Leave about 3.5 mm between each boss (or the lid) and the screw head.
-14. Fit the 4 latches to the console with the M3 x 16 screws, nuts inside. Tighten until they turn but stay put. Do this before step 10 closes the deck.
-15. Stick the 4 rubber feet under the console so they line up with the round sockets in the token bins. Trim them if they are wider than 13 mm.
+1. Glue the tiles into their seats. Push the lenses up from under the deck: 13 short ones, and 11 tall ones for the arc.
+2. Glue the sky and ground into the round seat. Lay the bezel on the deck.
+3. Fit the arc carrier under the deck, and drive the three M3 x 12 bezel screws down through bezel, deck and carrier into nuts.
+4. Fit the aircraft with an M3 x 10 screw and a nylon-insert nut underneath. Tighten until it turns but stays where you leave it.
+5. Fix the 10 slide switches under the deck with M2 x 8 screws and nuts.
+6. Stick each LED strip to its bar, LEDs facing the deck. The 6-LED bar goes on the left, the 7-LED bar on the right, the 5-LED bar in the middle. Screw them on with M3 x 12 screws and nuts.
+7. Glue the two lane covers onto the ledges in the case, low wall at the back. Check that a track strip slides freely underneath before the glue sets.
+8. Fit the two key switches through the front edge.
+9. Seat the Nano on its two blocks, with its USB socket at the front opening. Hold it with a little hot glue.
+10. Solder the switches, strips, fuse and power wires, and test everything with the deck lying beside the case. Keep wires out of the battery bay and off the lane openings.
+11. Stick the battery holder to the hatch, with its leads inside the case. Fix the hatch with two countersunk M3 x 8 screws. Their heads must sit flush.
+12. Lower the deck and fit the 9 M3 x 10 screws gently, since they cut their own thread.
+
+In play, lay each track strip on the table and slide it toward you under the console. The current space shows in the cutout at the back corner. Lift or remove its planes before you move it on, as the rules already require.
 
 ## Packing it away
 
-Closed, it is about 217 mm wide over the latch screws, 296 mm long and 95 mm tall.
+Everything goes back in the original box, with its own lid on top.
 
-1. Turn both keys off and take them out. The lid won't fit with the keys in.
-2. Slide out the track strips.
-3. Lift the runway plates by their finger holes, lift out the crossbar, and lay the boards, booklets, screens and strips flat in the base.
-4. Put back the crossbar and the runway plates. Small flat things such as cards can go in the space under the plates.
-5. Put planes, tokens and keys in the token bins. Tokens wider than 19 mm go under the runway plates instead.
-6. Set the console on the base with its feet in the sockets. Its underside covers the bins.
-7. Leave the dice sitting in spaces on the deck. Don't use GEAR 1/2, BRAKE 2, FLAPS 1/2 or the back FOCUS space, because the lid's joint comes down there.
-8. Put the lid on and turn the four latches upright.
+1. Turn both keys off and take them out.
+2. Lay the boards, booklets, screens and spare strips flat in the box.
+3. Put small tokens in a flat bag on top of the pile.
+4. Set the console on the pile, keyholes toward one short side.
+5. Drop the dice and keys into the two open corners. Each corner holds up to six dice.
+6. Put the original lid on.
 
-Carry it from underneath, not by the lid. The latches haven't been load tested. For storing it on its side, add a strap.
-
-During play the upturned lid is a tray for spare tokens.
+Store it flat, because the dice and console are held only by the box.
 
 ## How it covers the rules
 
@@ -153,17 +144,17 @@ Checked against the publisher's Landing Procedure and Flight Log booklets (June 
 | Flaps, in order | 1/2, 2/3, 4/5, 5/6. Orange marker goes from 8-9 to past 12 |
 | Brakes, in order | 2, 4, 6, with their own 2 to 6 scale. Red marker starts dark, then 2-3, 4-5, past 6 |
 | Concentration | 3 FOCUS spaces for either player, 3 coffee spots |
-| Reroll tokens | A spot at the top left, and a spare at the top right |
-| Approach and altitude strips | Slide toward you through the POSITION and ALTITUDE windows |
+| Reroll tokens | Two spots behind the horizon |
+| Approach and altitude strips | Slide toward you under the console. The current space shows at the POSITION and ALTITUDE corners |
 
 | Module | Where it goes |
 |---|---|
-| Traffic die | On a deck space, with the other dice |
-| Intern tokens, planes | Token bins |
-| Special ability cards | Under the runway plates |
+| Traffic die | With the other dice, in a back corner |
+| Intern tokens, planes | In the token bag |
+| Special ability cards | In the flat pile |
 | Kerosene, kerosene leak | Its own board, left of the console |
 | Wind | Its own ring, right of the console. Add its number to your speed yourself |
 | Intern | Its own board, in front of the console |
-| Turns | Read the tilt pointer against the POSITION window |
+| Turns | Read the tilt pointer against the POSITION space |
 | Real-time | Use a phone timer |
 | Ice brakes | **Not lit.** Its board can't lie flat over the raised brake spaces, so put it beside the console, use the game's own red marker and ignore the brake scale |

@@ -8,40 +8,39 @@
  "design": {
   "fixed": true,
   "standIns": {
-   "panel_back.trim": [],
-   "panel_front.trim": []
+   "panel.trim": []
   }
  },
  "joints": {
   "gear_1": {
-   "friction": "0.02 N·m"
+   "friction": "0.5 N"
   },
   "gear_3": {
-   "friction": "0.02 N·m"
+   "friction": "0.5 N"
   },
   "gear_5": {
-   "friction": "0.02 N·m"
+   "friction": "0.5 N"
   },
   "flap_1": {
-   "friction": "0.02 N·m"
+   "friction": "0.5 N"
   },
   "flap_2": {
-   "friction": "0.02 N·m"
+   "friction": "0.5 N"
   },
   "flap_3": {
-   "friction": "0.02 N·m"
+   "friction": "0.5 N"
   },
   "flap_4": {
-   "friction": "0.02 N·m"
+   "friction": "0.5 N"
   },
   "brake_2": {
-   "friction": "0.02 N·m"
+   "friction": "0.5 N"
   },
   "brake_4": {
-   "friction": "0.02 N·m"
+   "friction": "0.5 N"
   },
   "brake_6": {
-   "friction": "0.02 N·m"
+   "friction": "0.5 N"
   },
   "power_left": {
    "friction": "0.02 N·m"
@@ -57,18 +56,6 @@
   },
   "altitude": {
    "friction": "0.5 N"
-  },
-  "latch_1": {
-   "friction": "0.05 N m"
-  },
-  "latch_2": {
-   "friction": "0.05 N m"
-  },
-  "latch_3": {
-   "friction": "0.05 N m"
-  },
-  "latch_4": {
-   "friction": "0.05 N m"
   }
  },
  "electronics": {
@@ -112,16 +99,16 @@
   },
   "loop": {
    "pw": "(power_left < -45 deg) * (power_right < -45 deg)",
-   "on_gear_1": "gear_1 > 0 deg",
-   "on_gear_3": "gear_3 > 0 deg",
-   "on_gear_5": "gear_5 > 0 deg",
-   "on_flap_1": "flap_1 > 0 deg",
-   "on_flap_2": "flap_2 > 0 deg",
-   "on_flap_3": "flap_3 > 0 deg",
-   "on_flap_4": "flap_4 > 0 deg",
-   "on_brake_2": "brake_2 > 0 deg",
-   "on_brake_4": "brake_4 > 0 deg",
-   "on_brake_6": "brake_6 > 0 deg",
+   "on_gear_1": "gear_1 > 0 mm",
+   "on_gear_3": "gear_3 > 0 mm",
+   "on_gear_5": "gear_5 > 0 mm",
+   "on_flap_1": "flap_1 > 0 mm",
+   "on_flap_2": "flap_2 > 0 mm",
+   "on_flap_3": "flap_3 > 0 mm",
+   "on_flap_4": "flap_4 > 0 mm",
+   "on_brake_2": "brake_2 > 0 mm",
+   "on_brake_4": "brake_4 > 0 mm",
+   "on_brake_6": "brake_6 > 0 mm",
    "blink": "mod(time / 0.8 s, 1) < 0.5",
    "g": "on_gear_1 + on_gear_3 + on_gear_5",
    "ok_flap_1": "on_flap_1",
@@ -321,9 +308,9 @@
  "props": {
   "blue_die": {
    "at": [
-    "-58 mm",
-    "154.33 mm",
-    "37.2 mm"
+    "-50 mm",
+    "141.00 mm",
+    "21.2 mm"
    ],
    "mass": "5 g",
    "shapes": [
@@ -345,9 +332,9 @@
   },
   "gold_die": {
    "at": [
-    "58 mm",
-    "154.33 mm",
-    "37.2 mm"
+    "50 mm",
+    "141.00 mm",
+    "21.2 mm"
    ],
    "mass": "5 g",
    "shapes": [
@@ -369,9 +356,9 @@
   },
   "blue_thrust": {
    "at": [
-    "-30 mm",
-    "171.00 mm",
-    "37.2 mm"
+    "-24.5 mm",
+    "14.00 mm",
+    "21.2 mm"
    ],
    "mass": "5 g",
    "shapes": [
@@ -393,9 +380,9 @@
   },
   "gold_thrust": {
    "at": [
-    "30 mm",
-    "171.00 mm",
-    "37.2 mm"
+    "24.5 mm",
+    "14.00 mm",
+    "21.2 mm"
    ],
    "mass": "5 g",
    "shapes": [
@@ -417,9 +404,9 @@
   },
   "blue_tilt": {
    "at": [
-    "-66 mm",
-    "222 mm",
-    "37.2 mm"
+    "-60 mm",
+    "183.00 mm",
+    "21.2 mm"
    ],
    "mass": "5 g",
    "shapes": [
@@ -441,9 +428,9 @@
   },
   "gold_tilt": {
    "at": [
-    "66 mm",
-    "222 mm",
-    "37.2 mm"
+    "60 mm",
+    "183.00 mm",
+    "21.2 mm"
    ],
    "mass": "5 g",
    "shapes": [
@@ -470,11 +457,11 @@
    "50 deg"
   ],
   "at": [
-   0,
-   "170 mm",
-   "30 mm"
+   "60 mm",
+   "130 mm",
+   "20 mm"
   ],
-  "span": "500 mm"
+  "span": "430 mm"
  },
  "scenes": [
   {
@@ -485,7 +472,7 @@
     "gold_die on c_flap12_tile"
    ],
    "inputs": [
-    "15.5 mm <= panel_front.deck.die <= 16.5 mm"
+    "15.5 mm <= panel.deck.die <= 16.5 mm"
    ],
    "steps": [
     {
@@ -522,7 +509,7 @@
      "t": "4.2 s",
      "for": "0.5 s",
      "drive": "gear_1",
-     "to": "18 deg",
+     "to": "2 mm",
      "hand": false,
      "button": "Lower gear 1/2"
     },
@@ -530,7 +517,7 @@
      "t": "5.2 s",
      "for": "0.5 s",
      "drive": "gear_3",
-     "to": "18 deg",
+     "to": "2 mm",
      "hand": false,
      "button": "Lower gear 3/4"
     },
@@ -538,7 +525,7 @@
      "t": "6.2 s",
      "for": "0.5 s",
      "drive": "gear_5",
-     "to": "18 deg",
+     "to": "2 mm",
      "hand": false,
      "button": "Lower gear 5/6"
     },
@@ -546,7 +533,7 @@
      "t": "7.2 s",
      "for": "0.5 s",
      "drive": "flap_1",
-     "to": "18 deg",
+     "to": "2 mm",
      "hand": false,
      "button": "Set first flaps"
     },
@@ -554,7 +541,7 @@
      "t": "8.2 s",
      "for": "0.5 s",
      "drive": "flap_2",
-     "to": "18 deg",
+     "to": "2 mm",
      "hand": false,
      "button": "Set second flaps"
     },
@@ -562,7 +549,7 @@
      "t": "9.2 s",
      "for": "0.5 s",
      "drive": "brake_2",
-     "to": "18 deg",
+     "to": "2 mm",
      "hand": false,
      "button": "Set brake 2"
     },
@@ -570,7 +557,7 @@
      "t": "10.2 s",
      "for": "0.5 s",
      "drive": "brake_4",
-     "to": "18 deg",
+     "to": "2 mm",
      "hand": false,
      "button": "Set brake 4"
     },
@@ -592,7 +579,7 @@
     "gold_die on c_flap12_tile"
    ],
    "inputs": [
-    "15.5 mm <= panel_front.deck.die <= 16.5 mm"
+    "15.5 mm <= panel.deck.die <= 16.5 mm"
    ],
    "steps": [
     {
@@ -613,7 +600,7 @@
      "t": "1.5 s",
      "for": "0.5 s",
      "drive": "flap_3",
-     "to": "18 deg",
+     "to": "2 mm",
      "hand": false,
      "button": "Skip to flap 3"
     },
@@ -621,7 +608,7 @@
      "t": "3.5 s",
      "for": "0.5 s",
      "drive": "flap_1",
-     "to": "18 deg",
+     "to": "2 mm",
      "hand": false,
      "button": "Set first flaps"
     },
@@ -629,7 +616,7 @@
      "t": "4.6 s",
      "for": "0.5 s",
      "drive": "flap_2",
-     "to": "18 deg",
+     "to": "2 mm",
      "hand": false,
      "button": "Set second flaps"
     }

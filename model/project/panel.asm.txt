@@ -1,7 +1,7 @@
 partdown 3
-assembly "Panel back" {
-  use deck = part("deck.part", half: 1)
-  use trim = part("trim.part", half: 1)
+assembly "Panel" {
+  use deck = part("deck.part")
+  use trim = part("trim.part")
   frame top = place(origin: [0, 0, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
   joint on_top = fixed(top, trim.base, same_way: true)
 }

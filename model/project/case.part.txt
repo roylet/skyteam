@@ -2,58 +2,50 @@ partdown 3
 part "Case" {
   material "PLA"
   color "#7f9c8a"
-  made by print(walls: 3, infill: 15)
+  made by print(walls: 3, infill: 20)
   or made by print(process: "SLS"), material "PA12"
-  param half: count = 0 in 0..1 "0 = front half, 1 = back half"
-  param height = 33 mm in 31..45 mm "Case height under the deck"
-  param wall = 3 mm in 2.4..4 mm "Wall and floor thickness"
-  sketch plan on xy { outline = rect(199 mm, 290 mm, center: [0, 145 mm], corner: 8 mm) }
-  block = extrude(plan, height)
-  hollow = shell(open: block.top, wall: wall)
+  param height = 17 mm in 17..24 mm "Case height under the deck"
+  // The two track strips slide on the table, through the gaps on either side of the middle.
+  sketch floor_plan on xy { floor = rect(62 mm, 243 mm, center: [0, 121.5 mm], corner: 2 mm) + repeat(rect(4.4 mm, 207 mm, corner: 2 mm), at: [[-85.8 mm, 103.5 mm], [85.8 mm, 103.5 mm]]) + rect(172 mm, 5 mm, center: [0, 2.5 mm], corner: 2 mm) }
+  floor = extrude(floor_plan, 1.6 mm)
+  sketch wall_plan on xy {
+    ring = (rect(176 mm, 207 mm, center: [0, 103.5 mm], corner: 5.0 mm) + rect(62 mm, 183 mm, center: [0, 151.5 mm], corner: 2 mm)) - (rect(171.2 mm, 202.2 mm, center: [0, 103.5 mm], corner: 3.6 mm) + rect(57.2 mm, 180.6 mm, center: [0, 150.3 mm], corner: 2 mm))
+    gaps = repeat(rect(52.6 mm, 12 mm), at: [[-57.3 mm, 207 mm], [57.3 mm, 207 mm]])
+    walls = ring - gaps
+  }
+  walls = extrude(wall_plan, height)
+  // Ledges carry the two lane covers above the strips.
+  sketch ledge_plan on xy { ledges = repeat(rect(3 mm, 239 mm), at: [[-29.5 mm, 121.5 mm], [29.5 mm, 121.5 mm]]) + repeat(rect(3.8 mm, 201 mm), at: [[-85.5 mm, 103.5 mm], [85.5 mm, 103.5 mm]]) + rect(168 mm, 3 mm, center: [0, 3.5 mm]) }
+  ledges = extrude(ledge_plan, 2.8 mm)
   // Posts take the deck screws, which cut their own thread in the 2.7 mm holes.
-  sketch post_plan on xy(1 mm) { posts = (repeat(circle(d: 8 mm), at: [[-94.5 mm, 6 mm], [-94.5 mm, 132.5 mm], [-94.5 mm, 143 mm], [-94.5 mm, 284 mm], [94.5 mm, 6 mm], [94.5 mm, 132.5 mm], [94.5 mm, 143 mm], [94.5 mm, 284 mm], [0 mm, 284 mm]]) + repeat(rect(8 mm, 8 mm), at: [[-96.5 mm, 6 mm], [-96.5 mm, 132.5 mm], [-96.5 mm, 143 mm], [-96.5 mm, 284 mm], [96.5 mm, 6 mm], [96.5 mm, 132.5 mm], [96.5 mm, 143 mm], [96.5 mm, 284 mm], [-2.0 mm, 284 mm]])) & rect(198 mm, 289 mm, center: [0, 145 mm], corner: 7.5 mm) }
-  posts = extrude(post_plan, height - 1 mm)
-  // Pillars hold up the deck beside its seam, and the wall joins the two halves.
-  sketch joint_plan on xy(1 mm) { joint = rect(195 mm, 6.4 mm, center: [0, 137.7 mm]) }
-  joint_wall = extrude(joint_plan, 13 mm)
-  sketch pillar_plan on xy(1 mm) { pillars = repeat(rect(8 mm, 18 mm), at: [[-44.5 mm, 137.7 mm], [44.5 mm, 137.7 mm]]) }
-  pillars = extrude(pillar_plan, height - 5.8 mm)
-  // Posts carry the track guides, which carry the deck over the hidden track strips.
-  sketch rest_plan on xy(1 mm) { rests = repeat(rect(8 mm, 8 mm), at: [[-22 mm, 62 mm], [-22 mm, 104 mm], [-22 mm, 180 mm], [-22 mm, 268 mm], [-67 mm, 62 mm], [-67 mm, 104 mm], [-67 mm, 180 mm], [-67 mm, 268 mm], [22 mm, 62 mm], [22 mm, 104 mm], [22 mm, 180 mm], [22 mm, 268 mm], [67 mm, 62 mm], [67 mm, 104 mm], [67 mm, 180 mm], [67 mm, 268 mm]]) }
-  rests = extrude(rest_plan, height - 5.8 mm)
-  sketch peg_plan on xy(height - 5 mm) { pegs = repeat(circle(d: 5 mm), at: [[-67 mm, 62 mm], [-44.5 mm, 132.5 mm], [-67 mm, 180 mm], [-67 mm, 268 mm], [67 mm, 62 mm], [44.5 mm, 132.5 mm], [67 mm, 180 mm], [67 mm, 268 mm]]) }
-  pegs = extrude(peg_plan, 1.4 mm)
-  // End blocks hold the Nano up so that its pins hang free.
-  sketch nano_plan on xy(1 mm) { blocks = rect(22 mm, 3.4 mm, center: [-67 mm, 4.4 mm]) + rect(22 mm, 5 mm, center: [-67 mm, 49.4 mm]) }
-  nano_blocks = extrude(nano_plan, 13.4 mm)
-  sketch nano_stop_plan on xy(1 mm) { stops = rect(22 mm, 2 mm, center: [-67 mm, 51 mm]) + repeat(rect(1.6 mm, 5 mm), at: [[-77.2 mm, 49.4 mm], [-56.8 mm, 49.4 mm]]) }
-  nano_stops = extrude(nano_stop_plan, 16.4 mm)
-  sketch boss_plan on xy(1 mm) { bosses = repeat(circle(d: 8 mm), at: [[-37 mm, 222 mm], [37 mm, 222 mm]]) }
+  sketch post_plan on xy(2.6 mm) { posts = repeat(rect(6 mm, 6 mm, corner: 1 mm), at: [[-85.000 mm, 28.500 mm], [-85.000 mm, 57.700 mm], [-85.000 mm, 124.300 mm], [-85.000 mm, 200.000 mm], [85.000 mm, 28.500 mm], [85.000 mm, 57.700 mm], [85.000 mm, 124.300 mm], [85.000 mm, 200.000 mm]]) & rect(175 mm, 300 mm, center: [0, 100 mm]) - rect(164.0 mm, 300 mm, center: [0, 100 mm]) }
+  posts = extrude(post_plan, height - 2.6 mm)
+  sketch rest_plan on xy { rests = circle(d: 7 mm, center: [0, 238 mm]) + repeat(circle(d: 6 mm), at: [[-24 mm, 74 mm], [24 mm, 74 mm], [-24 mm, 124 mm], [24 mm, 124 mm]]) }
+  rests = extrude(rest_plan, height)
+  // A thicker floor surrounds the battery hatch.
+  sketch pad_plan on xy { pad = rect(57 mm, 60.6 mm, center: [0, 211.3 mm]) + repeat(rect(3 mm, 60.6 mm), at: [[-27.5 mm, 211.3 mm], [27.5 mm, 211.3 mm]]) }
+  pad = extrude(pad_plan, 3.4 mm)
+  sketch boss_plan on xy { bosses = repeat(circle(d: 7 mm), at: [[-20 mm, 235.4 mm], [20 mm, 188 mm]]) }
   bosses = extrude(boss_plan, 9 mm)
-  sketch battery_plan on xy { door = rect(64 mm, 54 mm, center: [0, 222 mm], corner: 2 mm) }
-  battery_door = cut(battery_plan)
-  sketch post_hole_plan on xy(height) { holes = repeat(circle(d: 2.7 mm), at: [[-94.5 mm, 6 mm], [-94.5 mm, 132.5 mm], [-94.5 mm, 143 mm], [-94.5 mm, 284 mm], [94.5 mm, 6 mm], [94.5 mm, 132.5 mm], [94.5 mm, 143 mm], [94.5 mm, 284 mm], [0 mm, 284 mm]]) }
-  post_holes = cut(post_hole_plan, depth: 12 mm)
-  sketch boss_hole_plan on xy { holes = repeat(circle(d: 2.7 mm), at: [[-37 mm, 222 mm], [37 mm, 222 mm]]) }
-  boss_holes = cut(boss_hole_plan)
-  sketch usb_plan on xz { port = rect(12 mm, 8 mm, center: [-67 mm, 18 mm], corner: 1.5 mm) }
-  usb_port = cut(usb_plan, depth: 3.5 mm)
-  sketch bolt_plan on xz(-137.7 mm) { bolts = repeat(circle(d: 3.4 mm), at: [[-62 mm, 8 mm], [-14 mm, 8 mm], [14 mm, 8 mm], [62 mm, 8 mm]]) }
-  joint_bolts = cut(bolt_plan, depth: 10 mm, both: true)
-  // The track strips slide in over these gaps in the back wall.
-  sketch gate_plan on xy(height) { gates = repeat(rect(57 mm, 8 mm), at: [[-44.5 mm, 288.5 mm], [44.5 mm, 288.5 mm]]) }
-  gates = cut(gate_plan, depth: 4.8 mm)
-  // Pads for the side latches that hold the closed box together.
-  sketch near_boss_plan on xz(-72 mm) { pads = polygon([[-99 mm, 9 mm], [-102.7 mm, 13 mm], [-102.7 mm, 23 mm], [-99 mm, 23 mm]]) + polygon([[99 mm, 9 mm], [102.7 mm, 13 mm], [102.7 mm, 23 mm], [99 mm, 23 mm]]) }
-  near_bosses = extrude(near_boss_plan, 10 mm, both: true)
-  sketch near_pivot_plan on yz { hole = circle(d: 3.4 mm, center: [72 mm, 18 mm]) }
-  near_pivots = cut(near_pivot_plan, depth: 230 mm, both: true)
-  sketch far_boss_plan on xz(-200 mm) { pads = polygon([[-99 mm, 9 mm], [-102.7 mm, 13 mm], [-102.7 mm, 23 mm], [-99 mm, 23 mm]]) + polygon([[99 mm, 9 mm], [102.7 mm, 13 mm], [102.7 mm, 23 mm], [99 mm, 23 mm]]) }
-  far_bosses = extrude(far_boss_plan, 10 mm, both: true)
-  sketch far_pivot_plan on yz { hole = circle(d: 3.4 mm, center: [200 mm, 18 mm]) }
-  far_pivots = cut(far_pivot_plan, depth: 230 mm, both: true)
-  foot_edge = chamfer(edges(block.bottom, block.sides), 1 mm)
-  seam = split(by: xz(-137.7 mm), half: 1 - half)
+  sketch opening_plan on xy { opening = rect(52 mm, 39.6 mm, center: [0, 211.7 mm], corner: 1 mm) }
+  opening = cut(opening_plan)
+  sketch rebate_plan on xy(2.1 mm) { rebate = rect(56.4 mm, 55 mm, center: [0, 211.5 mm], corner: 2 mm) }
+  rebate = cut(rebate_plan, depth: 2.1 mm)
+  sketch boss_hole_plan on xy(8 mm) { holes = repeat(circle(d: 2.7 mm), at: [[-20 mm, 235.4 mm], [20 mm, 188 mm]]) }
+  boss_holes = cut(boss_hole_plan, depth: 8 mm)
+  sketch post_hole_plan on xy(height) { holes = repeat(circle(d: 2.7 mm), at: [[-85.000 mm, 28.500 mm], [-85.000 mm, 57.700 mm], [-85.000 mm, 124.300 mm], [-85.000 mm, 200.000 mm], [85.000 mm, 28.500 mm], [85.000 mm, 57.700 mm], [85.000 mm, 124.300 mm], [85.000 mm, 200.000 mm], [0.000 mm, 238.000 mm]]) }
+  post_holes = cut(post_hole_plan, depth: 11 mm)
+  // Blocks hold the Nano up so that its pins hang free, with its USB socket at the front.
+  sketch nano_plan on xy { blocks = rect(20 mm, 2.6 mm, center: [3 mm, 3.4 mm]) + rect(20 mm, 3 mm, center: [3 mm, 47.4 mm]) }
+  nano_blocks = extrude(nano_plan, 4.6 mm)
+  sketch nano_stop_plan on xy { stops = rect(20 mm, 1.6 mm, center: [3 mm, 49.7 mm]) }
+  nano_stops = extrude(nano_stop_plan, 5.8 mm)
+  sketch usb_plan on xz { port = rect(12 mm, 7.4 mm, center: [3 mm, 8.1 mm], corner: 1.2 mm) }
+  usb_port = cut(usb_plan, depth: 6 mm, both: true)
+  // rough: 12 mm barrels. The two power keys turn in the front edge.
+  sketch key_plan on xz { keys = repeat(circle(d: 12.2 mm), at: [[-23 mm, 9.2 mm], [23 mm, 9.2 mm]]) }
+  key_holes = cut(key_plan, depth: 6 mm, both: true)
+  sketch key_room_plan on xz(-2.4 mm) { rooms = repeat(rect(16 mm, 15.4 mm, center: [0, 0.6 mm]), at: [[-23 mm, 9.2 mm], [23 mm, 9.2 mm]]) }
+  key_rooms = cut(key_room_plan, depth: 5 mm)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
 }

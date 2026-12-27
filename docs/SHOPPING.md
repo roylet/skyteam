@@ -7,52 +7,43 @@ Prices are Australian dollars from Jaycar web listings found by search on 27 Dec
 | Buy | Item | Cat. no. | Each | Total |
 |---|---|---|---|---|
 | 1 | Arduino-compatible Nano | XC4414 | $47.95 | $47.95 |
-| 1 | WS2812B LED strip, 2 m, 120 LEDs (you use 30) | XC4390 | $39.95 | $39.95 |
-| 10 | SPDT miniature toggle, solder tag | ST0335 | about $2.95 (2020 price) | about $29.50 |
+| 1 | WS2812B LED strip, 2 m, 120 LEDs (you use 29) | XC4390 | $39.95 | $39.95 |
+| 10 | Sub-miniature slide switch, panel mount | SS0852 | $1.70 | $17.00 |
 | 2 | Mini barrel key switch, two keys each | SM1027 | $11.95 ($9.95 on sale) | $23.90 |
-| 1 | 3 x AA flat battery holder with leads | PH9274 | $2.95 | $2.95 |
+| 1 | 3 x AAA flat battery holder with leads | PH9272 | not found | |
 | 1 | Inline fuse holder, 3AG | SZ2014 | $2.95 | $2.95 |
 | 1 | 500 mA 3AG quick-blow fuse (buy a spare) | SF2188 | $0.75 | $0.75 |
 | 1 pack | 470 ohm 0.5 W resistors, pack of 8 (you use 1) | RR0564 | not found | |
 | 1 | 470 uF 16 V electrolytic capacitor | RE6194 | $0.60 | $0.60 |
-| | **Total, without the resistors** | | | **about $149** |
+| | **Total, without the holder and resistors** | | | **about $133** |
 
 Check these in the shop:
 
-- **SM1027:** it must stay on when turned, fit a 12 mm hole, and be no deeper than 29 mm. That is what the New Zealand listing says. Don't swap it for SM1034, whose listings disagree on whether it springs back.
-- **ST0335:** no current listing turned up. Any miniature toggle is fine if it stays on in one position, has a thread of about 6 mm, and is no more than 14 mm deep under the panel.
-- **PH9274:** a buyer reported one getting hot as soon as batteries went in. Check it with a multimeter for a short before you use it.
+- **SM1027:** it must stay on when turned and fit a 12 mm hole. Its face must be no wider than 15 mm. Don't swap it for SM1034, whose listings disagree on whether it springs back.
+- **SS0852:** measure it before you print the deck. The listing gives a 23 x 7 mm body and screws 19 mm apart, but no depth. It must be no deeper than 11 mm under the panel, with a knob about 7 mm tall.
+- **PH9272:** one listing gives 50 x 38 x 14 mm. It must be no taller than 14.5 mm. Check it for a short with a multimeter before you use it.
 
 ## Hardware shop or online
 
-An M3 assortment box is the easiest way to get all the lengths.
-
 | Buy | Item | Used for |
 |---|---|---|
-| 19 | M3 x 10 screws | deck 9, latch pins 8, battery hatch 2 |
-| 20 | M3 x 12 screws | horizon bezel 4, LED bars 8, case joint 4, lid joint 4 |
-| 4 | M3 x 16 screws | latch pivots |
-| 1 | M3 x 20 screw | aircraft pointer |
-| 4 | M3 x 30 screws | storage base joint |
-| 20 | M3 plain nuts | LED bars 8, case 4, lid 4, base 4 |
-| 5 | M3 nylon-insert nuts | latch pivots 4, aircraft pointer 1 |
-| 4 | Stick-on rubber feet, 12 mm wide, 4 mm tall | under the console. No wider than 13 mm |
-| 3 | AA alkaline cells | never lithium 14500 cells |
-| 1 | Super glue | tiles, horizon, base tie plate |
-
-Use screws with heads no wider than 6 mm and no taller than 2 mm, such as pan heads.
+| 20 | M2 x 8 pan-head screws, with nuts | slide switches |
+| 10 | M3 x 10 pan-head screws | deck 9, aircraft pointer 1 |
+| 9 | M3 x 12 pan-head screws | LED bars 6, horizon bezel 3 |
+| 2 | M3 x 8 countersunk screws | battery hatch |
+| 9 | M3 plain nuts | LED bars 6, bezel 3 |
+| 1 | M3 nylon-insert nut | aircraft pointer |
+| 3 | AAA alkaline cells | never lithium 10440 cells |
+| 1 | Super glue | tiles, horizon, lane covers |
 
 ## Filament
 
-About 1.25 kg in total. The split by colour is an estimate.
+About 270 g in total, so one 1 kg spool of sage green PLA is plenty. The rest are small amounts:
 
-| Buy | Filament | Used for |
-|---|---|---|
-| 2 x 1 kg | Sage green PLA | base, console, lid, runway |
-| 1 spool | Cream PLA | trim, bins, track guides, markings |
-| under 50 g each | Blue and orange PLA | tiles, latches |
-| under 50 g each | Black, white, sky blue, brown and yellow PLA | horizon |
-| 3 g | Clear PETG | 24 lamp lenses |
+- Cream PLA: trim, focus tiles, LED carriers
+- Blue and orange PLA: tiles
+- Black, white, sky blue, brown and yellow PLA: horizon
+- Clear PETG, 4 g: 24 lamp lenses
 
 To buy fewer colours, use cream for white, orange for yellow, and the tile blue for the sky. Sample packs also cover the small colours.
 

@@ -1,0 +1,12 @@
+partdown 3
+part "M2 screw" {
+  material "1018 steel"
+  color "#c9ccd0"
+  bought
+  designation "M2 x 8 pan head"
+  sketch shank_plan on xy { outline = circle(d: 1.9 mm) }
+  shank = extrude(shank_plan, 8 mm, down: true)
+  sketch head_plan on xy { outline = circle(d: 3.6 mm) }
+  head = extrude(head_plan, 1.4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
