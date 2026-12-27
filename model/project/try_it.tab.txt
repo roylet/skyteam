@@ -8,7 +8,8 @@
  "design": {
   "fixed": true,
   "standIns": {
-   "panel.trim": []
+   "panel.trim": [],
+   "alarm.marks": []
   }
  },
  "joints": {
@@ -55,6 +56,12 @@
    "friction": "0.5 N"
   },
   "altitude": {
+   "friction": "0.5 N"
+  },
+  "tokens_left": {
+   "friction": "0.5 N"
+  },
+  "tokens_right": {
    "friction": "0.5 N"
   }
  },
@@ -449,6 +456,30 @@
      "color": "#e58a1f"
     }
    ]
+  },
+  "alarm_die": {
+   "at": [
+    "-107 mm",
+    "67.30 mm",
+    "3.4 mm"
+   ],
+   "mass": "5 g",
+   "shapes": [
+    {
+     "box": [
+      "16 mm",
+      "16 mm",
+      "16 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "8 mm"
+     ],
+     "round": "2.4 mm",
+     "color": "#e58a1f"
+    }
+   ]
   }
  },
  "camera": {
@@ -457,11 +488,11 @@
    "50 deg"
   ],
   "at": [
-   "60 mm",
+   "30 mm",
    "130 mm",
    "20 mm"
   ],
-  "span": "430 mm"
+  "span": "490 mm"
  },
  "scenes": [
   {
@@ -619,6 +650,23 @@
      "to": "2 mm",
      "hand": false,
      "button": "Set second flaps"
+    }
+   ]
+  },
+  {
+   "title": "Reset an alarm",
+   "duration": "4 s",
+   "expect": [
+    "alarm_die on alarm_tokens[2]"
+   ],
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "1 s",
+     "drive": "tokens_left",
+     "to": "70 mm",
+     "hand": false,
+     "button": "Open a token drawer"
     }
    ]
   }

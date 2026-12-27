@@ -28,19 +28,19 @@ Check these in the shop:
 | Buy | Item | Used for |
 |---|---|---|
 | 20 | M2 x 8 pan-head screws, with nuts | slide switches |
-| 10 | M3 x 10 pan-head screws | deck 9, aircraft pointer 1 |
-| 9 | M3 x 12 pan-head screws | LED bars 6, horizon bezel 3 |
+| 13 | M3 x 10 pan-head screws | deck 9, horizon bezel 3, aircraft pointer 1 |
+| 6 | M3 x 12 pan-head screws | LED bars |
 | 2 | M3 x 8 countersunk screws | battery hatch |
-| 9 | M3 plain nuts | LED bars 6, bezel 3 |
+| 6 | M3 plain nuts | LED bars |
 | 1 | M3 nylon-insert nut | aircraft pointer |
 | 3 | AAA alkaline cells | never lithium 10440 cells |
 | 1 | Super glue | tiles, horizon, lane covers |
 
 ## Filament
 
-About 270 g in total, so one 1 kg spool of sage green PLA is plenty. The rest are small amounts:
+About 310 g in total, so one 1 kg spool of sage green PLA is plenty. The rest are small amounts:
 
-- Cream PLA: trim, focus tiles, LED carriers
+- Cream PLA: trim, focus tiles, LED carriers, token drawers
 - Blue and orange PLA: tiles
 - Black, white, sky blue, brown and yellow PLA: horizon
 - Clear PETG, 4 g: 24 lamp lenses

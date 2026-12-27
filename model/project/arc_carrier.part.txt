@@ -9,7 +9,8 @@ part "Arc lamp carrier" {
   plate = extrude(plan, 2 mm)
   sketch spacer_plan on xy { spacers = repeat(circle(r: 3.2 mm), at: [[0.000 mm, -49.500 mm], [-44.000 mm, -22.000 mm], [44.000 mm, -22.000 mm]]) }
   spacers = extrude(spacer_plan, 5.9 mm)
-  sketch hole_plan on xy { holes = repeat(circle(r: 1.7 mm), at: [[0.000 mm, -49.500 mm], [-44.000 mm, -22.000 mm], [44.000 mm, -22.000 mm]]) }
+  sketch hole_plan on xy { holes = repeat(circle(r: 1.35 mm), at: [[0.000 mm, -49.500 mm], [-44.000 mm, -22.000 mm], [44.000 mm, -22.000 mm]]) }
+  // The three bezel screws cut their own thread here. A nut would foul the token drawers.
   holes = cut(hole_plan)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

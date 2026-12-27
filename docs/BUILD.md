@@ -9,7 +9,10 @@ The model guesses these sizes. **Measure your box first**, because everything ha
 | Inside length of the box bottom | at least 246 mm |
 | Inside width of the box bottom | at least 177 mm |
 | Inside height with the lid on | 48.4 mm (52 mm outside, less two card layers) |
-| All flat parts in one pile | up to about 23 mm, less if your box is shallower |
+| All flat parts in one pile, base game and Turbulence | up to about 20 mm, plus 3 mm for the alarm panel. Less if your box is shallower |
+| Longest track strip | up to 238 mm to store under the console. Longer ones go in the pile |
+| Alarm tokens | up to 45 x 24 mm (settings: Alarm token slot) |
+| Other tokens | up to 25 mm wide and 5 mm deep to fit the drawers |
 | Width of the game's track strips | up to 52 mm |
 | Thickness of the track strips | up to 2.4 mm |
 | Length of one space on a strip | 29 mm (36 mm shows) |
@@ -31,7 +34,7 @@ See [SHOPPING.md](SHOPPING.md).
 ## Printing
 
 - You need a printer with a 256 mm bed. The deck and case are single pieces 243 mm long.
-- About 270 g of PLA, plus 4 g of clear PETG for the 24 lenses. Nothing needs supports. The case bridges up to 50 mm, just above the two track lanes at the front.
+- About 310 g of PLA, plus 4 g of clear PETG for the 24 lenses. Nothing needs supports. The case bridges up to 50 mm, just above the two track lanes at the front.
 - Two-colour deck without a multicolour printer: print `panel` in sage and change to cream at 3.0 mm height.
 - Two-colour tiles: print the first 1.6 mm in cream, then change to the tile's colour. The engraved labels then show cream.
 - Horizon sky and ground: print the first 1.2 mm in blue or brown, then change to white for the lines.
@@ -105,14 +108,14 @@ At power-on a white dot runs through all 29 LEDs, including five behind the deck
 
 1. Glue the tiles into their seats. Push the lenses up from under the deck: 13 short ones, and 11 tall ones for the arc.
 2. Glue the sky and ground into the round seat. Lay the bezel on the deck.
-3. Fit the arc carrier under the deck, and drive the three M3 x 12 bezel screws down through bezel, deck and carrier into nuts.
+3. Fit the arc carrier under the deck, and drive the three M3 x 10 bezel screws gently down through the bezel and deck into the carrier, where they cut their own thread. Don't use longer screws or nuts, or the token drawers will hit them.
 4. Fit the aircraft with an M3 x 10 screw and a nylon-insert nut underneath. Tighten until it turns but stays where you leave it.
 5. Fix the 10 slide switches under the deck with M2 x 8 screws and nuts.
 6. Stick each LED strip to its bar, LEDs facing the deck. The 6-LED bar goes on the left, the 7-LED bar on the right, the 5-LED bar in the middle. Screw them on with M3 x 12 screws and nuts.
 7. Glue the two lane covers onto the ledges in the case, low wall at the back. Check that a track strip slides freely underneath before the glue sets.
 8. Fit the two key switches through the front edge.
 9. Seat the Nano on its two blocks, with its USB socket at the front opening. Hold it with a little hot glue.
-10. Solder the switches, strips, fuse and power wires, and test everything with the deck lying beside the case. Keep wires out of the battery bay and off the lane openings.
+10. Solder the switches, strips, fuse and power wires, and test everything with the deck lying beside the case. Tape every wire up against the deck, clear of the battery bay and the two drawers. Then slide the drawers in from the back and check that they run freely.
 11. Stick the battery holder to the hatch, with its leads inside the case. Fix the hatch with two countersunk M3 x 8 screws. Their heads must sit flush.
 12. Lower the deck and fit the 9 M3 x 10 screws gently, since they cut their own thread.
 
@@ -124,7 +127,7 @@ Everything goes back in the original box, with its own lid on top.
 
 1. Turn both keys off and take them out.
 2. Lay the boards, booklets, screens and spare strips flat in the box.
-3. Put small tokens in a flat bag on top of the pile.
+3. Put planes, penguins, interns and other small tokens in the two drawers. Lay the alarm panel, with its tokens, on the pile. Two track strips can stay in their lanes under the console.
 4. Set the console on the pile, keyholes toward one short side.
 5. Drop the dice and keys into the two open corners. Each corner holds up to six dice.
 6. Put the original lid on.
@@ -150,7 +153,7 @@ Checked against the publisher's Landing Procedure and Flight Log booklets (June 
 | Module | Where it goes |
 |---|---|
 | Traffic die | With the other dice, in a back corner |
-| Intern tokens, planes | In the token bag |
+| Intern tokens, planes | Token drawers |
 | Special ability cards | In the flat pile |
 | Kerosene, kerosene leak | Its own board, left of the console |
 | Wind | Its own ring, right of the console. Add its number to your speed yourself |
@@ -158,3 +161,22 @@ Checked against the publisher's Landing Procedure and Flight Log booklets (June 
 | Turns | Read the tilt pointer against the POSITION space |
 | Real-time | Use a phone timer |
 | Ice brakes | **Not lit.** Its board can't lie flat over the raised brake spaces, so put it beside the console, use the game's own red marker and ignore the brake scale |
+
+### Turbulence expansion
+
+Checked against the publisher's Turbulence rulebook (August 2024). It needs no change to the wiring or firmware.
+
+| Expansion item | On Tandem |
+|---|---|
+| 10 approach and 2 altitude tracks (A to D) | Slide under the console like the base game's strips |
+| Altitude 5000, Total Trust, Turbulence, Bad Visibility | Rules printed on the strips. Nothing to add |
+| Alarms | The printed alarm panel holds the 6 tokens, with room for a die on each. Stand it beside the console. It isn't lit |
+| Penguin tokens | Stand on the strips in place of planes. Stored in the drawers |
+| TER Lajes, engines out | Intern tokens go on the two THRUST spaces |
+| WAW Warsaw, gear stuck | Intern tokens go on the GEAR spaces. Leave the gear switches off, so the blue marker stays between 4 and 5 |
+| NZIR Ice Runway | Turn the game's wind ring around, as the rulebook shows |
+| 2 spare switches | Not needed. Stored in the drawers |
+
+While an alarm is active, its switches and lights still work, so the players must remember not to use them.
+
+To save height, you can leave out the game's own alarm board and main control panel. Tandem replaces both.

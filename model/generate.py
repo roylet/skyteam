@@ -155,15 +155,30 @@ simple('case','Case',SAGE,f'''
   key_holes = cut(key_plan, depth: 6 mm, both: true)
   sketch key_room_plan on xz(-2.4 mm) {{ rooms = repeat(rect(16 mm, 15.4 mm, center: [0, 0.6 mm]), at: [[-23 mm, 9.2 mm], [23 mm, 9.2 mm]]) }}
   key_rooms = cut(key_room_plan, depth: 5 mm)''')
-simple('lane','Lane cover',SAGE,f'''
-  // Glued onto the case ledges. A track strip slides underneath it.
-  sketch plan on xy {{ plate = rect({OUT-IN+3.2:.1f} mm, {202.4-4.8:.1f} mm, center: [{CX} mm, {(202.4+4.8)/2:.1f} mm]) + rect({OUT-IN-.4:.1f} mm, 20 mm, center: [{CX} mm, {YB-10} mm]) - repeat(rect(8 mm, 6.8 mm), at: {pts([(x,y) for x in(85.2,2*CX-85.2) for y in(28.5,57.7,124.3,200)])}) }}
+for sd,nm in((1,'right'),(-1,'left')):
+    B2=lambda x0,x1,y0,y1: f'rect({x1-x0:.1f} mm, {y1-y0:.1f} mm, center: [{sd*(x0+x1)/2:.2f} mm, {(y0+y1)/2:.2f} mm])'
+    simple('lane_'+nm,f'Lane cover, {nm}',SAGE,f'''
+  // Glued onto the case ledges. A track strip slides underneath it, and a token drawer on top of it.
+  sketch plan on xy {{ plate = {B2(29.4,85.2,4.8,202.4)} + {B2(31.2,83.4,190,YB)} - repeat(rect(8 mm, 6.8 mm), at: {pts([(sd*85.2,y) for y in(28.5,57.7,124.3,200)])}) }}
   plate = extrude(plan, 1.4 mm)
-  // The back wall is low at both ends, to clear the last arc lamp above it.
-  sketch wall_plan on xy {{ wall = rect({OUT-IN-.4:.1f} mm, 2 mm, center: [{CX} mm, {YB-1} mm]) }}
-  wall = extrude(wall_plan, 8 mm)
-  sketch high_plan on xy {{ high = rect({OUT-IN-32:.1f} mm, 2 mm, center: [{CX} mm, {YB-1} mm]) }}
-  high = extrude(high_plan, {H-2.8-.1:.1f} mm)''')
+  sketch wall_plan on xy {{ wall = {B2(61,83.4,YB-2,YB)} }}
+  wall = extrude(wall_plan, {H-2.8-.1:.1f} mm)
+  // Low rails and an end stop guide the drawer.
+  sketch rail_plan on xy {{ rails = {B2(61,62.2,44,YB-1)} + {B2(31.2,32,44,190)} + {B2(31.2,62.2,43,44.2)} }}
+  rails = extrude(rail_plan, 4.4 mm)''')
+    simple('drawer_'+nm,f'Token drawer, {nm}',CREAM,f'''
+  // rough: 25 mm wide inside and 5.3 mm deep, a guess at your token sizes. Slides out of the back corner.
+  sketch plan on xy {{ outline = {B2(32.4,60.6,45,YB)} }}
+  body = extrude(plan, 6.5 mm)
+  sketch cell_plan on xy(6.5 mm) {{ cells = {B2(33.8,59.2,46.4,97)} + {B2(33.8,59.2,98.4,150)} + {B2(33.8,59.2,151.4,YB-2)} }}
+  cells = cut(cell_plan, depth: 5.3 mm)
+  // The end closes the gap under the deck, stopping short of the arc lamps.
+  sketch end_plan on xy {{ end = {B2(49.5,60.6,YB-1.4,YB)} }}
+  end = extrude(end_plan, 12.4 mm)
+  // A slot to hook a fingernail in.
+  sketch pull_plan on xz(-204 mm) {{ pull = rect(11 mm, 3.2 mm, center: [{sd*41} mm, 3.6 mm]) }}
+  pull = cut(pull_plan, depth: 5 mm)
+  frame way = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])''')
 simple('lens','Lamp lens',"#f7f7f2",'''
   // Print in clear or natural filament. The flange sits under the deck.
   param tall = 2.8 mm in 2..7 mm "Height above the flange"
@@ -232,7 +247,8 @@ simple('arc_carrier','Arc lamp carrier',CREAM,f'''
   plate = extrude(plan, 2 mm)
   sketch spacer_plan on xy {{ spacers = {bzp(3.2)} }}
   spacers = extrude(spacer_plan, 5.9 mm)
-  sketch hole_plan on xy {{ holes = {bzp(1.7)} }}
+  sketch hole_plan on xy {{ holes = {bzp(1.35)} }}
+  // The three bezel screws cut their own thread here. A nut would foul the token drawers.
   holes = cut(hole_plan)''')
 def face(n,title,col,sign,marks):
     simple(n,title,col,'''
@@ -362,7 +378,7 @@ def card(n,t,col,body):
     q=P+f'/{n}.part.txt'; x=open(q).read().replace(f'"{CARD}"\n',f'"{CARD}" (density: 700 kg/m3)\n'); open(q,'w').write(x)
 card('game_flat','Boards, booklets and screens','#8d7b5c','''
   // rough: a stand-in for your flat game parts. It isn't printed.
-  param thick = 21 mm in 2..24 mm "Stack height"
+  param thick = 17 mm in 2..24 mm "Stack height"
   sketch plan on xy { outline = rect(174 mm, 244 mm) }
   stack = extrude(plan, thick)''')
 card('strip_blank','Your track strip','#27405f','''
@@ -375,6 +391,26 @@ card('strip_blank','Your track strip','#27405f','''
   sketch line_plan on card.top { lines = repeat(rect(width, 0.6 mm), at: plot(i, from: 1, to: cells - 1, count: cells - 1, at: [0, i * cell])) }
   lines = cut(line_plan, depth: 0.3 mm)
   frame way = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])''')
+ALY=[14.5+26.4*k for k in range(6)]
+simple('alarm','Alarm panel',SAGE,f'''
+  // Sits beside the console for the Alarms module of the Turbulence expansion.
+  // rough: token size is scaled from the rulebook's picture. Measure yours.
+  param token_w = 45.6 mm in 30..48 mm "Alarm token slot, long side"
+  param token_h = 24.6 mm in 16..25 mm "Alarm token slot, short side"
+  sketch plan on xy {{ outline = rect(52 mm, 176 mm, center: [0, 88 mm], corner: 4 mm) }}
+  plate = extrude(plan, 2.4 mm)
+  sketch seat_plan on xy(2.4 mm) {{ seats = repeat(rect(token_w, token_h, corner: 1 mm), at: {pts([(0,y) for y in ALY])}) }}
+  seats = cut(seat_plan, depth: 1.2 mm)
+  // Notches let a fingertip lift and flip a token.
+  sketch notch_plan on xy {{ notches = repeat(circle(d: 13 mm), at: {pts([(-26,y) for y in ALY])}) }}
+  notches = cut(notch_plan)''',how=BM('alarm'))
+simple('alarm_marks','Alarm panel marks',CREAM,'''
+  sketch plan on xy { marks = text("ALARMS", height: 5.6 mm, font: bold, at: [0, 164.6 mm], align: center) + rect(40 mm, 1 mm, center: [0, 162 mm]) }
+  marks = extrude(plan, 0.8 mm)''',how=BM('alarm'))
+card('alarm_token','Your alarm token','#c8362e','''
+  // rough: a plain stand-in for the tokens from your own expansion. It isn't printed.
+  sketch plan on xy { outline = rect(44 mm, 23 mm, corner: 1 mm) }
+  card = extrude(plan, 2 mm)''')
 for n,t,a,b in(('box_tray','Original box, bottom',250,184),('box_lid','Original box, lid',188,254)):
     x,y=(184,250) if n=='box_tray' else (188,254)
     card(n,t,'#9fb6c4' if n=='box_lid' else '#5d6b75',f'''
@@ -399,8 +435,9 @@ def sub(f,t,a,b,z):
 
 D=H+3
 put('case','case',[(0,0,0)])
-A.append('  use lane_right = part("lane.part")'); f=fr(0,0,2.8); J.append(f'  joint lane_r = fixed({f}, lane_right.base, same_way: true)')
-A.append('  use lane_left = part("lane.part")'); f=fr(-2*CX,0,2.8); J.append(f'  joint lane_l = fixed({f}, lane_left.base, same_way: true)')
+for nm in('right','left'):
+    put('lane_'+nm,'lane_'+nm,[(0,0,2.8)])
+    A.append(f'  use drawer_{nm} = part("drawer_{nm}.part")'); f=fr(0,0,4.3,'[0, 1, 0]'); J.append(f'  joint tokens_{nm} = prismatic({f}, drawer_{nm}.way, limit: 0..150 mm, at: 0 mm, same_way: true)')
 sub('panel','Panel','deck = part("deck.part")','trim = part("trim.part")',3); put('panel','panel',[(0,0,H)],inner='deck')
 for nm,ps in T: put(nm+'_tile',nm,[(x,y,D-1.2) for x,y in ps])
 put('lenses','lens',[(x,y,H+0.05) for x,y in lamps])
@@ -409,7 +446,7 @@ for q,tt in(('bezel','Horizon bezel'),('sky','Horizon sky'),('ground','Horizon g
 put('bezel','bezel_set',[(0,YC,D)],inner='body')
 for q in('sky','ground'): put(q,q+'_set',[(0,YC,D-1.2)],inner='body')
 put('arc_carrier','arc_carrier',[(0,YC,H-5.9)])
-put('bezel_screws','screw',[(x,y,D+1.7) for x,y in bzs])
+put('bezel_screws','screw',[(x,y,D+1.7) for x,y in bzs],', length: 10 mm')
 A.append('  use wing = part("wing.part")'); f=fr(0,YC,D); J.append(f'  joint tilt = revolute({f}, wing.base, limit: -60..60 deg, at: 0 deg, same_way: true)')
 put('pivot_screw','screw',[(0,YC,D+2)],', length: 10 mm')
 A.append('  use arc_leds = part("led_piece.part", copies: 11)')
@@ -442,10 +479,16 @@ for nm,z0,zp in(('box_lid',0,None),('box_tray',2,0),):
     J.append(f'  joint {nm}_at = fixed(f{n}, {nm}.base, same_way: true)')
 A.append('  use flat_parts = part("game_flat.part")'); n+=1
 J.append(f'  frame f{n} = place(origin: [(1 - packed) * 196 mm, 120.3 mm, 1.8 mm + (1 - packed) * 2 mm], z: [0, 0, 1], x: [1, 0, 0])'); J.append(f'  joint flat_at = fixed(f{n}, flat_parts.base, same_way: true)')
+sub('alarm_set','Alarm panel','body = part("alarm.part")','marks = part("alarm_marks.part")',2.4)
+AL='origin: [(packed - 1) * 118 mm, @Y@ mm + packed * 34 mm, @Z@ mm + packed * 18.8 mm], z: [0, 0, 1], x: [1, 0, 0]'
+A.append('  use alarm = assembly("alarm_set.asm")'); A.append('  use alarm_tokens = part("alarm_token.part", copies: 6)')
+for i,(y,z) in enumerate([(0,0)]+[(y,1.2) for y in ALY]):
+    n+=1; J.append(f'  frame f{n} = place('+AL.replace('@Y@',f'{y:.1f}').replace('@Z@',str(z))+')')
+    J.append(f'  joint alarm_{i} = fixed(f{n}, '+('alarm.body' if i==0 else f'alarm_tokens[{i-1}]')+'.base, same_way: true)')
 for i,nm in enumerate(('approach','altitude')):
     x=(-CX,CX)[i]
     A.append(f'  use {nm}_strip = part("strip_blank.part")')
     # Packed, both strips simply stay in their lanes, pushed all the way in.
     J.append(f'  frame {nm}_way = place(origin: [{x} mm, 209 mm, 0.2 mm + {LIFT}], z: [0, -1, 0], x: [1, 0, 0])')
     J.append(f'  joint {nm} = prismatic({nm}_way, {nm}_strip.way, limit: 0..203 mm, at: packed * 202 mm, same_way: true)')
-w('main.asm','\n'.join(A+J+['  fit deck_threads = threaded(deck_screws, case)','  pose left_bank = [tilt: 40 deg]','}']))
+w('main.asm','\n'.join(A+J+['  fit deck_threads = threaded(deck_screws, case)','  fit bezel_threads = threaded(bezel_screws, arc_carrier)','  pose left_bank = [tilt: 40 deg]','}']))

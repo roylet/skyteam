@@ -1,7 +1,7 @@
 # Tandem
 
 An original two-seat dice console: 3D-printed, lit by an addressable LED strip, and wired by hand with no PCB.
-It is one flat console, about 24 mm thick, meant to store inside the original game box with the rest of the game.
+It is one flat console, about 24 mm thick, meant to store inside the original game box with the rest of the game and the Turbulence expansion.
 
 ![Layout, packed with the dice](docs/layout.png)
 

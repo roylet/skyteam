@@ -1,0 +1,11 @@
+partdown 3
+part "Your alarm token" {
+  material "Greyboard" (density: 700 kg/m3)
+  color "#c8362e"
+  bought
+  designation "From your copy of the game"
+  // rough: a plain stand-in for the tokens from your own expansion. It isn't printed.
+  sketch plan on xy { outline = rect(44 mm, 23 mm, corner: 1 mm) }
+  card = extrude(plan, 2 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
