@@ -1,0 +1,10 @@
+partdown 3
+part "Horizon sky" {
+  material "PLA"
+  color "#3f9fdc"
+  made by print(walls: 3, infill: 30, multicolor: true, piece: "sky")
+  or made by print(process: "SLS"), material "PA12"
+  sketch plan on xy { outline = (circle(r: 31 mm) & rect(70 mm, 35 mm, center: [0, 17.5 mm])) - circle(d: 3.4 mm) }
+  face = extrude(plan, 1.2 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

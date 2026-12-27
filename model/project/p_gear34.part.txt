@@ -1,0 +1,21 @@
+partdown 3
+part "Gear tile 3/4" {
+  material "PLA"
+  color "#2f5fa8"
+  made by print(walls: 3, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  param die = 16 mm in 14..17 mm "Dice size"
+  let width = die + 2.6 mm
+  sketch plan on xy { outline = rect(width, width, corner: 1.3 mm) }
+  tile = extrude(plan, 2.2 mm)
+  // Cut down to the first filament, so the label shows in cream after one colour change.
+  sketch label_plan on tile.top {
+    big = text("3/4", height: 6.4 mm, font: bold, at: [0, -1.2 mm], align: center)
+    small = text("GEAR", height: 3 mm, font: bold, at: [0, -6.4 mm], align: center)
+    label = big + small
+  }
+  label = cut(label_plan, depth: 0.6 mm)
+  color label.floor "#efe6d0"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

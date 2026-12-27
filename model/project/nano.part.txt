@@ -1,0 +1,17 @@
+partdown 3
+part "Nano board" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#1f6f8b"
+  bought
+  designation "Arduino-compatible Nano, Jaycar XC4414"
+  // rough: board outline with its USB socket and pins as plain blocks.
+  sketch board_plan on xy { outline = rect(18 mm, 46 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch usb_plan on board.top { usb = rect(8 mm, 8 mm, center: [0, -19 mm]) }
+  usb = extrude(usb_plan, 3.6 mm)
+  sketch chip_plan on board.top { chip = rect(7 mm, 7 mm, center: [0, 2 mm], turn: 45 deg) }
+  chip = extrude(chip_plan, 1 mm)
+  sketch pins_plan on xy { pins = repeat(rect(2.4 mm, 36 mm), at: [[-7.6 mm, 0], [7.6 mm, 0]]) }
+  pins = extrude(pins_plan, 2.6 mm, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Battery holder with cells" {
+  material "Battery holder" (density: 1700 kg/m3)
+  color "#3a3d40"
+  bought
+  designation "3 x AA flat holder with leads"
+  // rough: outside size of a common 3 x AA flat holder.
+  sketch plan on xy { outline = rect(58 mm, 48 mm, corner: 2 mm) }
+  tray = extrude(plan, 6 mm)
+  sketch cells_plan on yz { cells = repeat(circle(d: 14.2 mm), at: [[-15.4 mm, 7.6 mm], [0, 7.6 mm], [15.4 mm, 7.6 mm]]) }
+  cells = extrude(cells_plan, 50 mm, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

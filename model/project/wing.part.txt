@@ -1,0 +1,21 @@
+partdown 3
+part "Aircraft and pointer" {
+  material "PLA"
+  color "#f5b51e"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // Turn this toward the player with the higher die. The horizon behind it stays still.
+  sketch hub_plan on xy { outline = circle(d: 9 mm) }
+  hub = extrude(hub_plan, 1 mm)
+  sketch plane_plan on xy(0.8 mm) {
+    middle = circle(d: 9.6 mm)
+    bars = polygon([[-23 mm, 1.2 mm], [-23 mm, -1.2 mm], [-11.5 mm, -1.2 mm], [-7 mm, -5.6 mm], [-2.5 mm, -3 mm], [2.5 mm, -3 mm], [7 mm, -5.6 mm], [11.5 mm, -1.2 mm], [23 mm, -1.2 mm], [23 mm, 1.2 mm], [10.6 mm, 1.2 mm], [6.6 mm, -2.7 mm], [3 mm, 0], [-3 mm, 0], [-6.6 mm, -2.7 mm], [-10.6 mm, 1.2 mm]])
+    stem = rect(1.6 mm, 20 mm, center: [0, 13 mm])
+    pointer = polygon([[-3.4 mm, 22 mm], [3.4 mm, 22 mm], [0, 28 mm]])
+    outline = middle + bars + stem + pointer
+  }
+  plane = extrude(plane_plan, 2.4 mm)
+  pivot = hole(plane.top, at: [0, 0], d: 3.3 mm, counterbore_d: 6.4 mm, counterbore_depth: 1.2 mm)
+  frame print_bed = place(plane.top, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

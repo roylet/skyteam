@@ -1,0 +1,55 @@
+partdown 3
+part "Trim" {
+  material "PLA"
+  color "#efe6d0"
+  made by print(walls: 3, infill: 25, multicolor: true, piece: "panel")
+  or made by print(process: "SLS"), material "PA12"
+  param half: count = 0 in 0..1 "0 = front half, 1 = back half"
+  param pitch = 16.667 mm in 16..17.5 mm "LED strip pitch"
+  param row0 = 21 mm in 20..22 mm "First LED from front edge"
+  param die = 16 mm in 14..17 mm "Dice size"
+  let pocket_w = die + 3 mm
+  // rough: token sizes are guesses. Measure yours.
+  param coffee_d = 16.5 mm in 12..17.5 mm "Coffee token spot"
+  param reroll_d = 21 mm in 12..22 mm "Reroll token spot"
+  // Everything here stands above the deck, so one filament change makes it.
+  sketch rims_plan on xy {
+    front_side = polygon([[-120 mm, 137.7 mm], [-86.5 mm, 137.7 mm], [-86.5 mm, 146 mm], [-71.5 mm, 146 mm], [-71.5 mm, 140.6 mm], [-44 mm, 140.6 mm], [-44 mm, 154.3 mm], [-7.7 mm, 154.3 mm], [-7.7 mm, 141.9 mm], [7.7 mm, 141.9 mm], [7.7 mm, 154.3 mm], [44 mm, 154.3 mm], [44 mm, 140.6 mm], [71.5 mm, 140.6 mm], [71.5 mm, 146 mm], [86.5 mm, 146 mm], [86.5 mm, 137.7 mm], [120 mm, 137.7 mm], [120 mm, -20 mm], [-120 mm, -20 mm]])
+    back_side = polygon([[-120 mm, 137.7 mm], [-86.5 mm, 137.7 mm], [-86.5 mm, 146 mm], [-71.5 mm, 146 mm], [-71.5 mm, 140.6 mm], [-44 mm, 140.6 mm], [-44 mm, 154.3 mm], [-7.7 mm, 154.3 mm], [-7.7 mm, 141.9 mm], [7.7 mm, 141.9 mm], [7.7 mm, 154.3 mm], [44 mm, 154.3 mm], [44 mm, 140.6 mm], [71.5 mm, 140.6 mm], [71.5 mm, 146 mm], [86.5 mm, 146 mm], [86.5 mm, 137.7 mm], [120 mm, 137.7 mm], [120 mm, 310 mm], [-120 mm, 310 mm]])
+    outer = repeat(rect(pocket_w + 3.4 mm, pocket_w + 3.4 mm, corner: 3 mm), at: [[-58 mm, (row0 + 4 * pitch)], [-58 mm, (row0 + 6 * pitch)], [-58 mm, (row0 + 8 * pitch)], [58 mm, (row0 + 2 * pitch)], [58 mm, (row0 + 4 * pitch)], [58 mm, (row0 + 6 * pitch)], [58 mm, (row0 + 8 * pitch)], [-30 mm, (row0 + 3 * pitch)], [-30 mm, (row0 + 5 * pitch)], [-30 mm, (row0 + 7 * pitch)], [30 mm, (row0 + 3 * pitch)], [30 mm, (row0 + 5 * pitch)], [30 mm, (row0 + 7 * pitch)], [-58 mm, (row0 + 2 * pitch)], [58 mm, (row0 + 0 * pitch)], [30 mm, (row0 + 0 * pitch)], [-30 mm, (row0 + 9 * pitch)], [30 mm, (row0 + 9 * pitch)], [-66 mm, 222 mm], [66 mm, 222 mm]])
+    inner = repeat(rect(pocket_w, pocket_w, corner: 1.5 mm), at: [[-58 mm, (row0 + 4 * pitch)], [-58 mm, (row0 + 6 * pitch)], [-58 mm, (row0 + 8 * pitch)], [58 mm, (row0 + 2 * pitch)], [58 mm, (row0 + 4 * pitch)], [58 mm, (row0 + 6 * pitch)], [58 mm, (row0 + 8 * pitch)], [-30 mm, (row0 + 3 * pitch)], [-30 mm, (row0 + 5 * pitch)], [-30 mm, (row0 + 7 * pitch)], [30 mm, (row0 + 3 * pitch)], [30 mm, (row0 + 5 * pitch)], [30 mm, (row0 + 7 * pitch)], [-58 mm, (row0 + 2 * pitch)], [58 mm, (row0 + 0 * pitch)], [30 mm, (row0 + 0 * pitch)], [-30 mm, (row0 + 9 * pitch)], [30 mm, (row0 + 9 * pitch)], [-66 mm, 222 mm], [66 mm, 222 mm]])
+    all = outer - inner
+    outline = ((all) & move(front_side, by: [half * 1000 mm, 0])) + ((all) & move(back_side, by: [(1 - half) * 1000 mm, 0]))
+  }
+  rims = extrude(rims_plan, 2.4 mm)
+  sketch marks_plan on xy {
+    front_side = polygon([[-120 mm, 137.7 mm], [-86.5 mm, 137.7 mm], [-86.5 mm, 146 mm], [-71.5 mm, 146 mm], [-71.5 mm, 140.6 mm], [-44 mm, 140.6 mm], [-44 mm, 154.3 mm], [-7.7 mm, 154.3 mm], [-7.7 mm, 141.9 mm], [7.7 mm, 141.9 mm], [7.7 mm, 154.3 mm], [44 mm, 154.3 mm], [44 mm, 140.6 mm], [71.5 mm, 140.6 mm], [71.5 mm, 146 mm], [86.5 mm, 146 mm], [86.5 mm, 137.7 mm], [120 mm, 137.7 mm], [120 mm, -20 mm], [-120 mm, -20 mm]])
+    back_side = polygon([[-120 mm, 137.7 mm], [-86.5 mm, 137.7 mm], [-86.5 mm, 146 mm], [-71.5 mm, 146 mm], [-71.5 mm, 140.6 mm], [-44 mm, 140.6 mm], [-44 mm, 154.3 mm], [-7.7 mm, 154.3 mm], [-7.7 mm, 141.9 mm], [7.7 mm, 141.9 mm], [7.7 mm, 154.3 mm], [44 mm, 154.3 mm], [44 mm, 140.6 mm], [71.5 mm, 140.6 mm], [71.5 mm, 146 mm], [86.5 mm, 146 mm], [86.5 mm, 137.7 mm], [120 mm, 137.7 mm], [120 mm, 310 mm], [-120 mm, 310 mm]])
+    n2 = text("2", height: 5 mm, font: bold, at: [0, row0 + 7.5 * pitch - 2.5 mm], align: center)
+    n3 = text("3", height: 5 mm, font: bold, at: [0, row0 + 6.5 * pitch - 2.5 mm], align: center)
+    n4 = text("4", height: 5 mm, font: bold, at: [0, row0 + 5.5 * pitch - 2.5 mm], align: center)
+    n5 = text("5", height: 5 mm, font: bold, at: [0, row0 + 4.5 * pitch - 2.5 mm], align: center)
+    n6 = text("6", height: 5 mm, font: bold, at: [0, row0 + 3.5 * pitch - 2.5 mm], align: center)
+    bk = text("BRAKES", height: 3 mm, font: bold, at: [0, 53 mm], align: center)
+    spine = rect(15.2 mm, 97 mm, center: [0, 107 mm], corner: 3.6 mm) - rect(13 mm, 94.8 mm, center: [0, 107 mm], corner: 2.5 mm)
+    w1 = text("POSITION", height: 3.2 mm, font: bold, at: [-62 mm, 237.5 mm], align: center)
+    w2 = text("ALTITUDE", height: 3.2 mm, font: bold, at: [62 mm, 237.5 mm], align: center)
+    w3 = text("REROLL", height: 3 mm, font: bold, at: [-85.5 mm, 249.5 mm], align: center)
+    w4 = text("REROLL", height: 3 mm, font: bold, at: [85.5 mm, 249.5 mm], align: center)
+    w5 = text("POWER", height: 3 mm, font: bold, at: [-85.5 mm, 205 mm], align: center)
+    w6 = text("POWER", height: 3 mm, font: bold, at: [85.5 mm, 205 mm], align: center)
+    c0 = text("+/-1", height: 3.2 mm, font: bold, at: [-60 mm, 5.4 mm], align: center)
+    c1 = text("+/-1", height: 3.2 mm, font: bold, at: [-39.5 mm, 5.4 mm], align: center)
+    c2 = text("+/-1", height: 3.2 mm, font: bold, at: [-19 mm, 5.4 mm], align: center)
+    name = text("TANDEM", height: 5.6 mm, font: bold, at: [0, 270.6 mm], align: center)
+    under = rect(32 mm, 1.2 mm, center: [0, 266.8 mm])
+    arrows = repeat(polygon([[-3 mm, 2 mm], [3 mm, 2 mm], [0, -2.4 mm]]), at: [[58 mm, (row0 + 3 * pitch)], [58 mm, (row0 + 5 * pitch)], [58 mm, (row0 + 7 * pitch)], [-30 mm, (row0 + 4 * pitch)], [-30 mm, (row0 + 6 * pitch)]])
+    traces = repeat(rect(33 mm, 1.2 mm), at: [[-58.6 mm, (row0 + 3 * pitch)], [-58.6 mm, (row0 + 5 * pitch)], [-58.6 mm, (row0 + 7 * pitch)]])
+    nests = repeat(circle(d: coffee_d + 2.4 mm) - circle(d: coffee_d), at: [[-60 mm, 21 mm], [-39.5 mm, 21 mm], [-19 mm, 21 mm]]) + repeat(circle(d: reroll_d + 2.4 mm) - circle(d: reroll_d), at: [[-85.5 mm, 268 mm], [85.5 mm, 268 mm]])
+    now = repeat(polygon([[-4 mm, 0], [4 mm, 0], [0, 5 mm]]), at: [[-62 mm, 244 mm], [62 mm, 244 mm]])
+    all = n2 + n3 + n4 + n5 + n6 + bk + spine + name + under + arrows + traces + nests + now + w1 + w2 + w3 + w4 + w5 + w6 + c0 + c1 + c2
+    outline = ((all) & move(front_side, by: [half * 1000 mm, 0])) + ((all) & move(back_side, by: [(1 - half) * 1000 mm, 0]))
+  }
+  marks = extrude(marks_plan, 1 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

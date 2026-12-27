@@ -1,0 +1,14 @@
+partdown 3
+part "LED strip" {
+  material "PETG"
+  color "#f2f2ee"
+  bought
+  designation "WS2812B strip, 60 LEDs per metre, cut from Jaycar XC4390"
+  param leds: count = 7 in 1..12 "LEDs"
+  param pitch = 16.667 mm "LED pitch"
+  sketch tape_plan on xy { outline = rect(10.4 mm, leds * pitch) }
+  tape = extrude(tape_plan, 1.4 mm)
+  sketch led_plan on tape.top { chips = repeat(rect(5 mm, 5 mm), at: plot(i, from: 0, to: leds - 1, count: leds, at: [0, (i - (leds - 1) / 2) * pitch])) }
+  chips = extrude(led_plan, 1.6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

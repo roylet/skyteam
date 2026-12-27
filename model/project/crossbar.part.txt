@@ -1,0 +1,11 @@
+partdown 3
+part "Crossbar" {
+  material "PLA"
+  color "#7f9c8a"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // Lifts out, so flat parts can lie across the whole base.
+  sketch side_view on xz { outline = rect(192 mm, 4 mm, center: [0, 2 mm]) + rect(145 mm, 14.2 mm, center: [0, 7.1 mm]) }
+  bar = extrude(side_view, 14 mm, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

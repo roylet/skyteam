@@ -8,7 +8,7 @@ const uint8_t LED_COUNT = 30;
 
 // One chain, all cut from the 60 LED/m roll:
 //   0-6   left strip,  front to back  (rows 2-8)
-//   7-17  speed arc, 11 single LEDs, left to right around the horizon
+//   7-17  speed arc, 11 single LEDs, left to right under the horizon
 //   18-24 right strip, back to front  (rows 8-2)
 //   25-29 brake strip, front to back  (rows 3-7)
 inline uint8_t leftLed(uint8_t row) { return row - 2; }

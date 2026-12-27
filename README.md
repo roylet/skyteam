@@ -11,6 +11,8 @@ It has the spaces a two-player landing dice game needs, in its own layout and st
 
 - `docs/BUILD.md`: parts, printing, wiring, assembly
 - `print/`: 3MF plates, laid out for a 256 mm bed (largest part 206 x 154 mm)
+- `model/project/`: the editable 3D model, as text files for the 3D Builds artifact
+- `model/generate.py`: writes the model's part and assembly files (`python3 model/generate.py model/project`)
 - `firmware/tandem/`: Arduino Nano sketch
 - `firmware/test/`: PC test of the lamp rules
 

@@ -1,0 +1,57 @@
+partdown 3
+part "Horizon bezel" {
+  material "PLA"
+  color "#2b2e31"
+  made by print(walls: 3, infill: 30, multicolor: true, piece: "bezel")
+  or made by print(process: "SLS"), material "PA12"
+  // The origin is on the deck, at the middle of the horizon. Lamps sit between the numbers, as the speed markers do.
+  sketch plan on xy {
+    outline = polygon([[0.000 mm, 0.000 mm], [37.235 mm, 23.813 mm], [37.977 mm, 24.155 mm], [38.783 mm, 24.285 mm], [39.594 mm, 24.192 mm], [40.351 mm, 23.884 mm], [40.996 mm, 23.383 mm], [41.482 mm, 22.727 mm], [43.610 mm, 18.315 mm], [45.270 mm, 13.707 mm], [46.445 mm, 8.952 mm], [47.122 mm, 4.101 mm], [47.293 mm, -0.794 mm], [46.958 mm, -5.681 mm], [46.118 mm, -10.507 mm], [44.785 mm, -15.220 mm], [42.970 mm, -19.769 mm], [40.696 mm, -24.107 mm], [37.984 mm, -28.186 mm], [34.866 mm, -31.963 mm], [31.373 mm, -35.398 mm], [27.545 mm, -38.452 mm], [23.420 mm, -41.095 mm], [19.045 mm, -43.296 mm], [14.465 mm, -45.034 mm], [9.731 mm, -46.288 mm], [4.892 mm, -47.046 mm], [0.000 mm, -47.300 mm], [-4.892 mm, -47.046 mm], [-9.731 mm, -46.288 mm], [-14.465 mm, -45.034 mm], [-19.045 mm, -43.296 mm], [-23.420 mm, -41.095 mm], [-27.545 mm, -38.452 mm], [-31.373 mm, -35.398 mm], [-34.866 mm, -31.963 mm], [-37.984 mm, -28.186 mm], [-40.696 mm, -24.107 mm], [-42.970 mm, -19.769 mm], [-44.785 mm, -15.220 mm], [-46.118 mm, -10.507 mm], [-46.958 mm, -5.681 mm], [-47.293 mm, -0.794 mm], [-47.122 mm, 4.101 mm], [-46.445 mm, 8.952 mm], [-45.270 mm, 13.707 mm], [-43.610 mm, 18.315 mm], [-41.482 mm, 22.727 mm], [-40.996 mm, 23.383 mm], [-40.351 mm, 23.884 mm], [-39.594 mm, 24.192 mm], [-38.783 mm, 24.285 mm], [-37.977 mm, 24.155 mm], [-37.235 mm, 23.813 mm]]) + circle(r: 34 mm) + slot(from: [-10.08 mm, -33.84 mm], to: [-14 mm, -47 mm], width: 8.8 mm) + slot(from: [10.08 mm, -33.84 mm], to: [14 mm, -47 mm], width: 8.8 mm) + slot(from: [-10.08 mm, 24.48 mm], to: [-14 mm, 34 mm], width: 8.8 mm) + slot(from: [10.08 mm, 24.48 mm], to: [14 mm, 34 mm], width: 8.8 mm) + repeat(circle(r: 4.4 mm), at: [[-14.000 mm, -47.000 mm], [14.000 mm, -47.000 mm], [-14.000 mm, 34.000 mm], [14.000 mm, 34.000 mm]])
+  }
+  body = extrude(plan, 10.6 mm)
+  rim = chamfer(edges(body.end), 0.6 mm)
+  sketch cavity_plan on xy(7.6 mm) {
+    room = polygon([[0.000 mm, 0.000 mm], [37.945 mm, 22.799 mm], [38.362 mm, 22.979 mm], [38.812 mm, 23.042 mm], [39.263 mm, 22.984 mm], [39.682 mm, 22.807 mm], [40.040 mm, 22.527 mm], [40.310 mm, 22.161 mm], [42.387 mm, 17.871 mm], [44.009 mm, 13.388 mm], [45.158 mm, 8.762 mm], [45.822 mm, 4.042 mm], [45.994 mm, -0.722 mm], [45.673 mm, -5.478 mm], [44.861 mm, -10.175 mm], [43.567 mm, -14.763 mm], [41.805 mm, -19.192 mm], [39.594 mm, -23.416 mm], [36.958 mm, -27.387 mm], [33.926 mm, -31.065 mm], [30.529 mm, -34.409 mm], [26.804 mm, -37.384 mm], [22.791 mm, -39.957 mm], [18.534 mm, -42.101 mm], [14.077 mm, -43.793 mm], [9.470 mm, -45.015 mm], [4.760 mm, -45.753 mm], [0.000 mm, -46.000 mm], [-4.760 mm, -45.753 mm], [-9.470 mm, -45.015 mm], [-14.077 mm, -43.793 mm], [-18.534 mm, -42.101 mm], [-22.791 mm, -39.957 mm], [-26.804 mm, -37.384 mm], [-30.529 mm, -34.409 mm], [-33.926 mm, -31.065 mm], [-36.958 mm, -27.387 mm], [-39.594 mm, -23.416 mm], [-41.805 mm, -19.192 mm], [-43.567 mm, -14.763 mm], [-44.861 mm, -10.175 mm], [-45.673 mm, -5.478 mm], [-45.994 mm, -0.722 mm], [-45.822 mm, 4.042 mm], [-45.158 mm, 8.762 mm], [-44.009 mm, 13.388 mm], [-42.387 mm, 17.871 mm], [-40.310 mm, 22.161 mm], [-40.040 mm, 22.527 mm], [-39.682 mm, 22.807 mm], [-39.263 mm, 22.984 mm], [-38.812 mm, 23.042 mm], [-38.362 mm, 22.979 mm], [-37.945 mm, 22.799 mm]]) + circle(r: 32.1 mm)
+    posts = repeat(circle(r: 3.3 mm), at: [[-14.000 mm, -47.000 mm], [14.000 mm, -47.000 mm], [-14.000 mm, 34.000 mm], [14.000 mm, 34.000 mm]])
+    // Ribs stop each lamp's light reaching its neighbours.
+    ribs = turn(rect(1.2 mm, 7.5 mm, center: [0, 38.25 mm]), -290.25 deg) + turn(rect(1.2 mm, 7.5 mm, center: [0, 38.25 mm]), -269.25 deg) + turn(rect(1.2 mm, 7.5 mm, center: [0, 38.25 mm]), -248.25 deg) + turn(rect(1.2 mm, 7.5 mm, center: [0, 38.25 mm]), -227.25 deg) + turn(rect(1.2 mm, 7.5 mm, center: [0, 38.25 mm]), -206.25 deg) + turn(rect(1.2 mm, 7.5 mm, center: [0, 38.25 mm]), -185.25 deg) + turn(rect(1.2 mm, 7.5 mm, center: [0, 38.25 mm]), -164.25 deg) + turn(rect(1.2 mm, 7.5 mm, center: [0, 38.25 mm]), -143.25 deg) + turn(rect(1.2 mm, 7.5 mm, center: [0, 38.25 mm]), -122.25 deg) + turn(rect(1.2 mm, 7.5 mm, center: [0, 38.25 mm]), -101.25 deg) + turn(rect(1.2 mm, 7.5 mm, center: [0, 38.25 mm]), -80.25 deg)
+    cavity = room - posts - ribs
+  }
+  cavity = cut(cavity_plan, depth: 7.6 mm)
+  sketch glass_plan on xy(10.6 mm) { opening = circle(r: 29 mm) }
+  opening = cut(glass_plan)
+  slope = chamfer(edges(opening.wall, body.end), 1.4 mm)
+  sketch lamp_plan on xy { holes = repeat(circle(d: 5.2 mm), at: [[-36.466 mm, 6.266 mm], [-36.289 mm, -7.218 mm], [-31.292 mm, -19.744 mm], [-22.138 mm, -29.646 mm], [-10.043 mm, -35.611 mm], [3.386 mm, -36.845 mm], [16.365 mm, -33.184 mm], [27.170 mm, -25.116 mm], [34.366 mm, -13.711 mm], [36.997 mm, -0.484 mm], [34.713 mm, 12.806 mm]]) }
+  lamp_holes = cut(lamp_plan)
+  sketch flange_plan on xy(8.6 mm) { holes = repeat(circle(d: 7.6 mm), at: [[-36.466 mm, 6.266 mm], [-36.289 mm, -7.218 mm], [-31.292 mm, -19.744 mm], [-22.138 mm, -29.646 mm], [-10.043 mm, -35.611 mm], [3.386 mm, -36.845 mm], [16.365 mm, -33.184 mm], [27.170 mm, -25.116 mm], [34.366 mm, -13.711 mm], [36.997 mm, -0.484 mm], [34.713 mm, 12.806 mm]]) }
+  flange_seats = cut(flange_plan, depth: 1.1 mm)
+  sketch screw_plan on xy(10.6 mm) { holes = repeat(circle(d: 3.4 mm), at: [[-14.000 mm, -47.000 mm], [14.000 mm, -47.000 mm], [-14.000 mm, 34.000 mm], [14.000 mm, 34.000 mm]]) }
+  screw_holes = cut(screw_plan)
+  sketch head_plan on xy(10.6 mm) { heads = repeat(circle(d: 6.4 mm), at: [[-14.000 mm, -47.000 mm], [14.000 mm, -47.000 mm], [-14.000 mm, 34.000 mm], [14.000 mm, 34.000 mm]]) }
+  heads = cut(head_plan, depth: 1.5 mm)
+  sketch mark_plan on xy(10.6 mm) {
+    n2 = text("2", height: 4.2 mm, font: bold, at: [-39.03 mm, 12.30 mm], align: center)
+    n3 = text("3", height: 4.2 mm, font: bold, at: [-41.60 mm, -2.64 mm], align: center)
+    n4 = text("4", height: 4.2 mm, font: bold, at: [-38.64 mm, -17.52 mm], align: center)
+    n5 = text("5", height: 4.2 mm, font: bold, at: [-30.55 mm, -30.34 mm], align: center)
+    n6 = text("6", height: 4.2 mm, font: bold, at: [-18.40 mm, -39.41 mm], align: center)
+    n7 = text("7", height: 4.2 mm, font: bold, at: [-3.81 mm, -43.53 mm], align: center)
+    n8 = text("8", height: 4.2 mm, font: bold, at: [11.29 mm, -42.14 mm], align: center)
+    n9 = text("9", height: 4.2 mm, font: bold, at: [24.89 mm, -35.43 mm], align: center)
+    n10 = text("10", height: 4.2 mm, font: bold, at: [35.18 mm, -24.30 mm], align: center)
+    n11 = text("11", height: 4.2 mm, font: bold, at: [40.80 mm, -10.22 mm], align: center)
+    n12 = text("12", height: 4.2 mm, font: bold, at: [41.00 mm, 4.94 mm], align: center)
+    t0 = turn(rect(1.3 mm, 2.7 mm, center: [0, 31.85 mm]), -40 deg)
+    t1 = turn(rect(1.3 mm, 2.7 mm, center: [0, 31.85 mm]), -20 deg)
+    t2 = turn(rect(1.3 mm, 2.7 mm, center: [0, 31.85 mm]), 20 deg)
+    t3 = turn(rect(1.3 mm, 2.7 mm, center: [0, 31.85 mm]), 40 deg)
+    x0 = move(turn(rect(1 mm, 3.4 mm), 45 deg) + turn(rect(1 mm, 3.4 mm), -45 deg), by: [-27.63 mm, 15.95 mm])
+    x1 = move(turn(rect(1 mm, 3.4 mm), 45 deg) + turn(rect(1 mm, 3.4 mm), -45 deg), by: [27.63 mm, 15.95 mm])
+    zero = polygon([[-1.9 mm, 33.2 mm], [1.9 mm, 33.2 mm], [0, 30.5 mm]])
+    marks = n2 + n3 + n4 + n5 + n6 + n7 + n8 + n9 + n10 + n11 + n12 + t0 + t1 + t2 + t3 + x0 + x1 + zero
+  }
+  marks = cut(mark_plan, depth: 0.6 mm)
+
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

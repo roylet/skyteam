@@ -1,0 +1,15 @@
+partdown 3
+part "Lamp lens" {
+  material "PETG"
+  color "#f7f7f2"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  // Print in clear or natural filament. The flange sits under the deck.
+  sketch flange_plan on xy { outline = circle(d: 7.2 mm) }
+  flange = extrude(flange_plan, 0.9 mm)
+  sketch lens_plan on flange.top { outline = circle(d: 4.9 mm) }
+  lens = extrude(lens_plan, 2.8 mm)
+  crown = fillet(edges(lens.end), 0.7 mm)
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

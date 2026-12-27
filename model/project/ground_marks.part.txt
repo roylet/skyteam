@@ -1,0 +1,27 @@
+partdown 3
+part "Horizon ground lines" {
+  material "PLA"
+  color "#f7f6f0"
+  made by print(walls: 3, infill: 30, multicolor: true, piece: "ground")
+  or made by print(process: "SLS"), material "PA12"
+  // White lines stand proud, so one filament change at 1.2 mm prints them.
+  sketch mark_plan on xy(1.2 mm) {
+    line = rect(60 mm, 0.8 mm, center: [0, -0.4 mm])
+    p0 = rect(8 mm, 0.9 mm, center: [0, -5.5 mm])
+    p1 = rect(17 mm, 0.9 mm, center: [0, -11 mm])
+    p2 = rect(8 mm, 0.9 mm, center: [0, -16.5 mm])
+    p3 = rect(17 mm, 0.9 mm, center: [0, -22 mm])
+    d0 = text("10", height: 3 mm, font: bold, at: [-12.2 mm, -12.5 mm], align: center)
+    d1 = text("10", height: 3 mm, font: bold, at: [12.2 mm, -12.5 mm], align: center)
+    d2 = text("20", height: 3 mm, font: bold, at: [-12.2 mm, -23.5 mm], align: center)
+    d3 = text("20", height: 3 mm, font: bold, at: [12.2 mm, -23.5 mm], align: center)
+    r0 = turn(rect(0.7 mm, 13 mm, center: [0, 21.5 mm]), 103 deg)
+    r1 = turn(rect(0.7 mm, 13 mm, center: [0, 21.5 mm]), 117 deg)
+    r2 = turn(rect(0.7 mm, 13 mm, center: [0, 21.5 mm]), -103 deg)
+    r3 = turn(rect(0.7 mm, 13 mm, center: [0, 21.5 mm]), -117 deg)
+    all = line + p0 + p1 + p2 + p3 + d0 + d1 + d2 + d3 + r0 + r1 + r2 + r3
+    marks = (all & circle(r: 28.4 mm)) - circle(r: 5.2 mm)
+  }
+  marks = extrude(mark_plan, 0.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

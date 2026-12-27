@@ -1,0 +1,14 @@
+partdown 3
+part "Boards, booklets and screens" {
+  material "Greyboard" (density: 700 kg/m3)
+  color "#8d7b5c"
+  bought
+  designation "From your copy of the game"
+  // rough: a stand-in for your flat game parts. It isn't printed.
+  param width = 178 mm in 120..180 mm "Width"
+  param length = 250 mm in 150..268 mm "Length"
+  param thick = 11.5 mm in 2..20 mm "Stack height"
+  sketch plan on xy { outline = rect(width, length) }
+  stack = extrude(plan, thick)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

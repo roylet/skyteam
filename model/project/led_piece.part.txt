@@ -1,0 +1,12 @@
+partdown 3
+part "Single LED piece" {
+  material "PETG"
+  color "#f2f2ee"
+  bought
+  designation "One LED cut from the WS2812B strip, Jaycar XC4390"
+  sketch tape_plan on xy { outline = rect(10.4 mm, 16.667 mm) }
+  tape = extrude(tape_plan, 1.4 mm)
+  sketch led_plan on tape.top { chip = rect(5 mm, 5 mm) }
+  chip = extrude(led_plan, 1.6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

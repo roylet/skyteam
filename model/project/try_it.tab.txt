@@ -1,0 +1,639 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.160",
+ "physics": 8,
+ "result": "simulated",
+ "place": "dining_table",
+ "design": {
+  "fixed": true,
+  "standIns": {
+   "panel_back.trim": [],
+   "panel_front.trim": []
+  }
+ },
+ "joints": {
+  "gear_1": {
+   "friction": "0.02 N·m"
+  },
+  "gear_3": {
+   "friction": "0.02 N·m"
+  },
+  "gear_5": {
+   "friction": "0.02 N·m"
+  },
+  "flap_1": {
+   "friction": "0.02 N·m"
+  },
+  "flap_2": {
+   "friction": "0.02 N·m"
+  },
+  "flap_3": {
+   "friction": "0.02 N·m"
+  },
+  "flap_4": {
+   "friction": "0.02 N·m"
+  },
+  "brake_2": {
+   "friction": "0.02 N·m"
+  },
+  "brake_4": {
+   "friction": "0.02 N·m"
+  },
+  "brake_6": {
+   "friction": "0.02 N·m"
+  },
+  "power_left": {
+   "friction": "0.02 N·m"
+  },
+  "power_right": {
+   "friction": "0.02 N·m"
+  },
+  "tilt": {
+   "friction": "0.02 N·m"
+  },
+  "approach": {
+   "friction": "0.5 N"
+  },
+  "altitude": {
+   "friction": "0.5 N"
+  },
+  "latch_1": {
+   "friction": "0.05 N m"
+  },
+  "latch_2": {
+   "friction": "0.05 N m"
+  },
+  "latch_3": {
+   "friction": "0.05 N m"
+  },
+  "latch_4": {
+   "friction": "0.05 N m"
+  }
+ },
+ "electronics": {
+  "sensors": {
+   "gear_1": {
+    "joint": "gear_1"
+   },
+   "gear_3": {
+    "joint": "gear_3"
+   },
+   "gear_5": {
+    "joint": "gear_5"
+   },
+   "flap_1": {
+    "joint": "flap_1"
+   },
+   "flap_2": {
+    "joint": "flap_2"
+   },
+   "flap_3": {
+    "joint": "flap_3"
+   },
+   "flap_4": {
+    "joint": "flap_4"
+   },
+   "brake_2": {
+    "joint": "brake_2"
+   },
+   "brake_4": {
+    "joint": "brake_4"
+   },
+   "brake_6": {
+    "joint": "brake_6"
+   },
+   "power_left": {
+    "joint": "power_left"
+   },
+   "power_right": {
+    "joint": "power_right"
+   }
+  },
+  "loop": {
+   "pw": "(power_left < -45 deg) * (power_right < -45 deg)",
+   "on_gear_1": "gear_1 > 0 deg",
+   "on_gear_3": "gear_3 > 0 deg",
+   "on_gear_5": "gear_5 > 0 deg",
+   "on_flap_1": "flap_1 > 0 deg",
+   "on_flap_2": "flap_2 > 0 deg",
+   "on_flap_3": "flap_3 > 0 deg",
+   "on_flap_4": "flap_4 > 0 deg",
+   "on_brake_2": "brake_2 > 0 deg",
+   "on_brake_4": "brake_4 > 0 deg",
+   "on_brake_6": "brake_6 > 0 deg",
+   "blink": "mod(time / 0.8 s, 1) < 0.5",
+   "g": "on_gear_1 + on_gear_3 + on_gear_5",
+   "ok_flap_1": "on_flap_1",
+   "ok_flap_2": "on_flap_1 * on_flap_2",
+   "ok_flap_3": "on_flap_1 * on_flap_2 * on_flap_3",
+   "ok_flap_4": "on_flap_1 * on_flap_2 * on_flap_3 * on_flap_4",
+   "bad_flap_1": "on_flap_1 * not(ok_flap_1)",
+   "bad_flap_2": "on_flap_2 * not(ok_flap_2)",
+   "bad_flap_3": "on_flap_3 * not(ok_flap_3)",
+   "bad_flap_4": "on_flap_4 * not(ok_flap_4)",
+   "ok_brake_2": "on_brake_2",
+   "ok_brake_4": "on_brake_2 * on_brake_4",
+   "ok_brake_6": "on_brake_2 * on_brake_4 * on_brake_6",
+   "bad_brake_2": "on_brake_2 * not(ok_brake_2)",
+   "bad_brake_4": "on_brake_4 * not(ok_brake_4)",
+   "bad_brake_6": "on_brake_6 * not(ok_brake_6)",
+   "f": "ok_flap_1 + ok_flap_2 + ok_flap_3 + ok_flap_4",
+   "b": "ok_brake_2 + ok_brake_4 + ok_brake_6"
+  },
+  "outputs": [
+   {
+    "change": "lenses[5]",
+    "when": "pw * on_gear_1",
+    "glow": 1,
+    "color": "#2fe06a"
+   },
+   {
+    "change": "lenses[3]",
+    "when": "pw * on_gear_3",
+    "glow": 1,
+    "color": "#2fe06a"
+   },
+   {
+    "change": "lenses[1]",
+    "when": "pw * on_gear_5",
+    "glow": 1,
+    "color": "#2fe06a"
+   },
+   {
+    "change": "lenses[9]",
+    "when": "pw * ok_flap_1",
+    "glow": 1,
+    "color": "#2fe06a"
+   },
+   {
+    "change": "lenses[9]",
+    "when": "pw * bad_flap_1 * blink",
+    "glow": 1,
+    "color": "#ff2a1f"
+   },
+   {
+    "change": "lenses[8]",
+    "when": "pw * ok_flap_2",
+    "glow": 1,
+    "color": "#2fe06a"
+   },
+   {
+    "change": "lenses[8]",
+    "when": "pw * bad_flap_2 * blink",
+    "glow": 1,
+    "color": "#ff2a1f"
+   },
+   {
+    "change": "lenses[7]",
+    "when": "pw * ok_flap_3",
+    "glow": 1,
+    "color": "#2fe06a"
+   },
+   {
+    "change": "lenses[7]",
+    "when": "pw * bad_flap_3 * blink",
+    "glow": 1,
+    "color": "#ff2a1f"
+   },
+   {
+    "change": "lenses[6]",
+    "when": "pw * ok_flap_4",
+    "glow": 1,
+    "color": "#2fe06a"
+   },
+   {
+    "change": "lenses[6]",
+    "when": "pw * bad_flap_4 * blink",
+    "glow": 1,
+    "color": "#ff2a1f"
+   },
+   {
+    "change": "lenses[4]",
+    "when": "pw * ok_brake_2",
+    "glow": 1,
+    "color": "#ffc21f"
+   },
+   {
+    "change": "lenses[4]",
+    "when": "pw * bad_brake_2 * blink",
+    "glow": 1,
+    "color": "#ff2a1f"
+   },
+   {
+    "change": "lenses[2]",
+    "when": "pw * ok_brake_4",
+    "glow": 1,
+    "color": "#ffc21f"
+   },
+   {
+    "change": "lenses[2]",
+    "when": "pw * bad_brake_4 * blink",
+    "glow": 1,
+    "color": "#ff2a1f"
+   },
+   {
+    "change": "lenses[0]",
+    "when": "pw * ok_brake_6",
+    "glow": 1,
+    "color": "#ffc21f"
+   },
+   {
+    "change": "lenses[0]",
+    "when": "pw * bad_brake_6 * blink",
+    "glow": 1,
+    "color": "#ff2a1f"
+   },
+   {
+    "change": "lenses[10]",
+    "when": "pw * is(b, 1)",
+    "glow": 1,
+    "color": "#ff2a1f"
+   },
+   {
+    "change": "lenses[11]",
+    "when": "pw * is(b, 2)",
+    "glow": 1,
+    "color": "#ff2a1f"
+   },
+   {
+    "change": "lenses[12]",
+    "when": "pw * is(b, 3)",
+    "glow": 1,
+    "color": "#ff2a1f"
+   },
+   {
+    "change": "arc_lenses[2]",
+    "when": "pw * is(g, 0)",
+    "glow": 1,
+    "color": "#3b82ff"
+   },
+   {
+    "change": "arc_lenses[3]",
+    "when": "pw * is(g, 1)",
+    "glow": 1,
+    "color": "#3b82ff"
+   },
+   {
+    "change": "arc_lenses[4]",
+    "when": "pw * is(g, 2)",
+    "glow": 1,
+    "color": "#3b82ff"
+   },
+   {
+    "change": "arc_lenses[5]",
+    "when": "pw * is(g, 3)",
+    "glow": 1,
+    "color": "#3b82ff"
+   },
+   {
+    "change": "arc_lenses[6]",
+    "when": "pw * is(f, 0)",
+    "glow": 1,
+    "color": "#ff9a1f"
+   },
+   {
+    "change": "arc_lenses[7]",
+    "when": "pw * is(f, 1)",
+    "glow": 1,
+    "color": "#ff9a1f"
+   },
+   {
+    "change": "arc_lenses[8]",
+    "when": "pw * is(f, 2)",
+    "glow": 1,
+    "color": "#ff9a1f"
+   },
+   {
+    "change": "arc_lenses[9]",
+    "when": "pw * is(f, 3)",
+    "glow": 1,
+    "color": "#ff9a1f"
+   },
+   {
+    "change": "arc_lenses[10]",
+    "when": "pw * is(f, 4)",
+    "glow": 1,
+    "color": "#ff9a1f"
+   }
+  ]
+ },
+ "props": {
+  "blue_die": {
+   "at": [
+    "-58 mm",
+    "154.33 mm",
+    "43.2 mm"
+   ],
+   "mass": "5 g",
+   "shapes": [
+    {
+     "box": [
+      "16 mm",
+      "16 mm",
+      "16 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "8 mm"
+     ],
+     "round": "2.4 mm",
+     "color": "#2f5fa8"
+    }
+   ]
+  },
+  "gold_die": {
+   "at": [
+    "58 mm",
+    "154.33 mm",
+    "43.2 mm"
+   ],
+   "mass": "5 g",
+   "shapes": [
+    {
+     "box": [
+      "16 mm",
+      "16 mm",
+      "16 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "8 mm"
+     ],
+     "round": "2.4 mm",
+     "color": "#e58a1f"
+    }
+   ]
+  },
+  "blue_thrust": {
+   "at": [
+    "-30 mm",
+    "171.00 mm",
+    "43.2 mm"
+   ],
+   "mass": "5 g",
+   "shapes": [
+    {
+     "box": [
+      "16 mm",
+      "16 mm",
+      "16 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "8 mm"
+     ],
+     "round": "2.4 mm",
+     "color": "#2f5fa8"
+    }
+   ]
+  },
+  "gold_thrust": {
+   "at": [
+    "30 mm",
+    "171.00 mm",
+    "43.2 mm"
+   ],
+   "mass": "5 g",
+   "shapes": [
+    {
+     "box": [
+      "16 mm",
+      "16 mm",
+      "16 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "8 mm"
+     ],
+     "round": "2.4 mm",
+     "color": "#e58a1f"
+    }
+   ]
+  },
+  "blue_tilt": {
+   "at": [
+    "-66 mm",
+    "222 mm",
+    "43.2 mm"
+   ],
+   "mass": "5 g",
+   "shapes": [
+    {
+     "box": [
+      "16 mm",
+      "16 mm",
+      "16 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "8 mm"
+     ],
+     "round": "2.4 mm",
+     "color": "#2f5fa8"
+    }
+   ]
+  },
+  "gold_tilt": {
+   "at": [
+    "66 mm",
+    "222 mm",
+    "43.2 mm"
+   ],
+   "mass": "5 g",
+   "shapes": [
+    {
+     "box": [
+      "16 mm",
+      "16 mm",
+      "16 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "8 mm"
+     ],
+     "round": "2.4 mm",
+     "color": "#e58a1f"
+    }
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "-8 deg",
+   "50 deg"
+  ],
+  "at": [
+   0,
+   "170 mm",
+   "30 mm"
+  ],
+  "span": "500 mm"
+ },
+ "scenes": [
+  {
+   "title": "Fly the approach",
+   "duration": "14 s",
+   "expect": [
+    "blue_die on p_gear12_tile",
+    "gold_die on c_flap12_tile"
+   ],
+   "inputs": [
+    "15.5 mm <= panel_front.deck.die <= 16.5 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.4 s",
+     "for": "0.5 s",
+     "drive": "power_left",
+     "to": "-90 deg",
+     "hand": false
+    },
+    {
+     "t": "0.7 s",
+     "for": "0.5 s",
+     "drive": "power_right",
+     "to": "-90 deg",
+     "hand": false
+    },
+    {
+     "t": "2 s",
+     "for": "0.8 s",
+     "drive": "approach",
+     "to": "29 mm",
+     "hand": false,
+     "button": "Fly one space"
+    },
+    {
+     "t": "3 s",
+     "for": "0.8 s",
+     "drive": "altitude",
+     "to": "29 mm",
+     "hand": false,
+     "button": "Descend 1,000 ft"
+    },
+    {
+     "t": "4.2 s",
+     "for": "0.5 s",
+     "drive": "gear_1",
+     "to": "18 deg",
+     "hand": false,
+     "button": "Lower gear 1/2"
+    },
+    {
+     "t": "5.2 s",
+     "for": "0.5 s",
+     "drive": "gear_3",
+     "to": "18 deg",
+     "hand": false,
+     "button": "Lower gear 3/4"
+    },
+    {
+     "t": "6.2 s",
+     "for": "0.5 s",
+     "drive": "gear_5",
+     "to": "18 deg",
+     "hand": false,
+     "button": "Lower gear 5/6"
+    },
+    {
+     "t": "7.2 s",
+     "for": "0.5 s",
+     "drive": "flap_1",
+     "to": "18 deg",
+     "hand": false,
+     "button": "Set first flaps"
+    },
+    {
+     "t": "8.2 s",
+     "for": "0.5 s",
+     "drive": "flap_2",
+     "to": "18 deg",
+     "hand": false,
+     "button": "Set second flaps"
+    },
+    {
+     "t": "9.2 s",
+     "for": "0.5 s",
+     "drive": "brake_2",
+     "to": "18 deg",
+     "hand": false,
+     "button": "Set brake 2"
+    },
+    {
+     "t": "10.2 s",
+     "for": "0.5 s",
+     "drive": "brake_4",
+     "to": "18 deg",
+     "hand": false,
+     "button": "Set brake 4"
+    },
+    {
+     "t": "11.4 s",
+     "for": "0.8 s",
+     "drive": "tilt",
+     "to": "-40 deg",
+     "hand": false,
+     "button": "Tilt two marks"
+    }
+   ]
+  },
+  {
+   "title": "Wrong order",
+   "duration": "6 s",
+   "expect": [
+    "blue_die on p_gear12_tile",
+    "gold_die on c_flap12_tile"
+   ],
+   "inputs": [
+    "15.5 mm <= panel_front.deck.die <= 16.5 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.4 s",
+     "for": "0.5 s",
+     "drive": "power_left",
+     "to": "-90 deg",
+     "hand": false
+    },
+    {
+     "t": "0.7 s",
+     "for": "0.5 s",
+     "drive": "power_right",
+     "to": "-90 deg",
+     "hand": false
+    },
+    {
+     "t": "1.5 s",
+     "for": "0.5 s",
+     "drive": "flap_3",
+     "to": "18 deg",
+     "hand": false,
+     "button": "Skip to flap 3"
+    },
+    {
+     "t": "3.5 s",
+     "for": "0.5 s",
+     "drive": "flap_1",
+     "to": "18 deg",
+     "hand": false,
+     "button": "Set first flaps"
+    },
+    {
+     "t": "4.6 s",
+     "for": "0.5 s",
+     "drive": "flap_2",
+     "to": "18 deg",
+     "hand": false,
+     "button": "Set second flaps"
+    }
+   ]
+  }
+ ]
+}

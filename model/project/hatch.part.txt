@@ -1,0 +1,14 @@
+partdown 3
+part "Battery hatch" {
+  material "PLA"
+  color "#7f9c8a"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  sketch plan on xy { outline = rect(90 mm, 57 mm, corner: 6 mm) }
+  plate = extrude(plan, 2 mm, down: true)
+  sketch lip_plan on xy { lip = rect(63.2 mm, 53.2 mm, corner: 2 mm) - rect(59.6 mm, 49.6 mm, corner: 1 mm) }
+  lip = extrude(lip_plan, 2 mm)
+  screws = hole(plate.end, at: [[-37 mm, 0], [37 mm, 0]], d: 3.4 mm)
+  frame print_bed = place(origin: [0, 0, -2 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

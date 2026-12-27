@@ -92,7 +92,7 @@ LED strip: from one roll, cut two pieces of 7 LEDs, one piece of 5, and 11 singl
 
 ```
 D12 -> LEFT  (7),  arrows pointing away from the players
-    -> ARC   (11 singles), left to right around the horizon
+    -> ARC   (11 singles), left to right along the bottom of the horizon
     -> RIGHT (7),  arrows pointing toward the players
     -> BRAKE (5),  arrows pointing away from the players
 ```
