@@ -3,6 +3,8 @@
 An original two-seat dice console: 3D-printed, lit by an addressable LED strip, and wired by hand with no PCB.
 It closes into a box that is meant to hold the whole game: the runway is the storage base, the console stacks on it, and a lid covers the switches.
 
+![Horizon and speed arc](docs/horizon.png)
+
 ![Closed box](docs/closed-box.png)
 
 It has the spaces a two-player landing dice game needs, in its own layout and style.

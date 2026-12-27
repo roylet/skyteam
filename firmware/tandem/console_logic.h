@@ -4,15 +4,18 @@
 
 enum Colour : uint8_t { OFF, BLUE, GOLD, RED, GREEN, AMBER };
 
-const uint8_t LED_COUNT = 25;
+const uint8_t LED_COUNT = 30;
 
-// The strip is one chain in three pieces, all cut from the 60 LED/m roll:
+// One chain, all cut from the 60 LED/m roll:
 //   0-6   left strip,  front to back  (rows 2-8)
-//   7-17  spine strip, back to front  (rows 10-0)
-//   18-24 right strip, front to back  (rows 2-8)
+//   7-17  speed arc, 11 single LEDs, left to right around the horizon
+//   18-24 right strip, back to front  (rows 8-2)
+//   25-29 brake strip, front to back  (rows 3-7)
 inline uint8_t leftLed(uint8_t row) { return row - 2; }
-inline uint8_t spineLed(uint8_t row) { return 7 + (10 - row); }
-inline uint8_t rightLed(uint8_t row) { return 18 + (row - 2); }
+// Arc step 0 sits between the numbers 2 and 3, and step 10 is past the 12.
+inline uint8_t arcLed(uint8_t step) { return 7 + step; }
+inline uint8_t rightLed(uint8_t row) { return 18 + (8 - row); }
+inline uint8_t brakeLed(uint8_t row) { return 25 + (row - 3); }
 
 // Index 0 is the first switch to be used: 1/2 for gear and flaps, 2 for brakes.
 struct Switches {
@@ -52,12 +55,10 @@ inline void render(const Switches &s, bool blink, Colour leds[LED_COUNT]) {
   for (uint8_t i = 0; i < 3; i++)
     if (s.brake[i]) leds[leftLed(BRAKE_ROW[i])] = i < brake ? AMBER : (blink ? RED : OFF);
 
-  // Speed tape. Row r sits between the numbers r+2 and r+3.
-  leds[spineLed(2 + gear)] = BLUE;  // starts between 4 and 5
-  leds[spineLed(6 + flap)] = GOLD;  // starts between 8 and 9
-  if (brake) {                      // between 2|3, 4|5, then 6|7
-    uint8_t led = spineLed(2 * (brake - 1));
-    // Blue and red can share a lamp, and then take turns.
-    if (leds[led] == OFF || blink) leds[led] = RED;
-  }
+  // Speed arc.
+  leds[arcLed(2 + gear)] = BLUE;  // starts between 4 and 5
+  leds[arcLed(6 + flap)] = GOLD;  // starts between 8 and 9
+
+  // Brake scale: between 2 and 3, between 4 and 5, then past 6.
+  if (brake) leds[brakeLed(BRAKE_ROW[brake - 1])] = RED;
 }
