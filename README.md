@@ -4,7 +4,7 @@ An original two-seat dice console: 3D-printed, lit by an addressable LED strip, 
 It has the spaces a two-player landing dice game needs, in its own layout and style.
 
 - `docs/BUILD.md`: parts, printing, wiring, assembly
-- `print/`: 3MF plates, laid out for a 256 mm bed
+- `print/`: 3MF plates, laid out for a 256 mm bed (largest part 199 x 154 mm)
 - `firmware/tandem/`: Arduino Nano sketch
 - `firmware/test/`: PC test of the lamp rules
 
